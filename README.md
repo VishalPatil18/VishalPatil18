@@ -21,6 +21,9 @@ Expert in RAG and building chatbots. To know more about me checkout VAi.<br>
 <h3 align="left">📰 In the News</h3>
 
 - Featured on **CNBC News** for building **VAi**, an AI chatbot that talks to recruiters - [Read the article](https://www.cnbc.com/2026/04/30/these-2-job-seekers-built-ai-chatbots-to-talk-to-recruiters-for-them.html)
+- AWS Certified Solutions Architect (Associate) - [Certificate](https://www.credly.com/badges/e4b5a05a-0f4c-4d60-a479-0bde1e830cad/)
+- AWS Certified AI Practitioner - [Certificate](https://www.credly.com/badges/02541aa0-d45b-49eb-871f-5db2c1b2bd50/)
+- AWS Certified Cloud Practitioner - [Certificate](https://www.credly.com/badges/ab640d28-7967-4d64-b667-d1b3f83ff03b/)
 
 <h3 align="left">💼 What I'm Up To</h3>
 
