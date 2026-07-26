@@ -4,7 +4,7 @@
 <p align="center">
 I'm an AI Software Engineer, GenAI Developer, Traveler and Gamer.<br>
 Expert in RAG and building chatbots. To know more about me checkout VAi.<br>
-<a href="https://vishalpatil.vercel.app/" target="_blank"><img src="https://img.shields.io/badge/VAi_-_Vishal's_Portfolio-red?style=for-the-badge&logo=chatbot&logoColor=white" alt="VAi-link" /></a>
+<a href="https://v-ai.org/" target="_blank"><img src="https://img.shields.io/badge/VAi_-_Vishal's_Portfolio-red?style=for-the-badge&logo=chatbot&logoColor=white" alt="VAi-link" /></a>
 </p>
 
 <p align="center">
@@ -34,6 +34,14 @@ Expert in RAG and building chatbots. To know more about me checkout VAi.<br>
 - 🎓 Pursuing a **Master of Engineering in Software Engineering** at [**University of Maryland**](https://umd.edu/) (Jan 2025 – Dec 2026, GPA 3.78/4.0)
 - 🏦 Previously **Software Engineer I** at **[Bank of New York - BNY](https://www.bny.com/corporate/global/en.html)** and **Technology Consultant Intern** at **[PricewaterhouseCoopers - PwC](https://www.pwc.com/us/en.html)**
 
+<h3 align="left">🚀 Top Projects</h3>
+
+- **[Heron](https://github.com/VishalPatil18/heron)** - Multimodal phishing detection using dual-tower CNNs in PyTorch, achieving 98.99% validation accuracy across text and metadata features.
+- **[ProBot](https://github.com/VishalPatil18/probot)** - SaaS for building personalized AI chatbots that represent job seekers and help recruiters screen candidates instantly.
+- **[vmarker](https://vmarker.tech/)** - Turn video's into searchable knowledge.
+- **[throughspec](https://github.com/VishalPatil18/throughspec)** - A scaffolding kit that turns Claude Code into a deterministic, spec-first SDLC.
+- **[Codistant](https://github.com/VishalPatil18/cf_ai_codistant)** - Edge-native AI programming assistant on Cloudflare using Llama 3.3 70B and TypeScript, with real-time SSE streaming and persistent multi-turn histories via Durable Objects and SQLite.
+
 <h3 align="left">📊 Impact</h3>
 
 - [20+ AI Software Applications](https://vishalpatil.vercel.app/build) Built, Deployed and Scaled
@@ -46,12 +54,6 @@ Expert in RAG and building chatbots. To know more about me checkout VAi.<br>
 - **SIM Scholar - Schindler Igniting Minds Scholarship** (Top 30 across India) - Sponsored my Bachelor of Technology degree at Veermata Jijabai Technological Institute, Mumbai · Oct 2019
 - **Publicis Sapient Jumpstart 2022** - Selected through a nationwide hackathon (Top 200 of 28,000+), Delhi · Jul 2022
 - **Bertelsmann Technology Scholarship** - Issued by Udacity · Dec 2021
-
-<h3 align="left">🚀 Top Projects</h3>
-
-- **[Phish Detection ML](https://github.com/VishalPatil18/phish-detection-ml)** - Multimodal phishing detection using dual-tower CNNs in PyTorch, achieving 98.99% validation accuracy across text and metadata features.
-- **[DocuMind](https://github.com/VishalPatil18/DocuMind)** - Document Q&A platform built with LangChain and RAG, reducing irrelevant LLM outputs by 35% via optimized semantic search and custom embeddings.
-- **[Codistant](https://github.com/VishalPatil18/cf_ai_codistant)** - Edge-native AI programming assistant on Cloudflare using Llama 3.3 70B and TypeScript, with real-time SSE streaming and persistent multi-turn histories via Durable Objects and SQLite.
 
 <h3 align="left">👨‍💻 Languages and Framework's</h3>
 
@@ -113,12 +115,11 @@ Expert in RAG and building chatbots. To know more about me checkout VAi.<br>
 <h3 align="left">🧩 Socials</h3>
 <div align="center">
   <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:560px; margin:0 auto;">
-    <a href="https://vishalpatil.vercel.app/" target="_blank"><img src="https://img.shields.io/badge/VAi_Vishal's_Portfolio-red?style=for-the-badge&logo=chatbot&logoColor=white" alt="VAi-link" /></a>
+    <a href="https://v-ai.org/" target="_blank"><img src="https://img.shields.io/badge/VAi_Vishal's_Portfolio-red?style=for-the-badge&logo=chatbot&logoColor=white" alt="VAi-link" /></a>
     <a href="https://linkedin.com/in/vishalrameshpatil" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=jovian&logoColor=white" alt="LinkedIn" /></a>
     <a href="mailto:hire.vishalpatil@gmail.com" target="_blank"><img src="https://img.shields.io/badge/hire.vishalpatil@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" /></a>
-    <a href="https://hackerrank.com/vishal__patil" target="_blank"><img src="https://img.shields.io/badge/HackerRank-2F8D46?style=for-the-badge&logo=hackerrank&logoColor=white" alt="HackerRank" /></a>
+    <a href="https://huggingface.co/vishalpatil-18" target="_blank"><img src="https://img.shields.io/badge/HuggingFace-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
     <a href="https://leetcode.com/vishalpatil18" target="_blank"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode" /></a>
-    <a href="https://auth.geeksforgeeks.org/user/vishalrpatil" target="_blank"><img src="https://img.shields.io/badge/GeeksforGeeks-2F8D46?style=for-the-badge&logo=geeksforgeeks&logoColor=white" alt="GeeksforGeeks" /></a>
     <a href="https://medium.com/@vishalpatil18" target="_blank"><img src="https://img.shields.io/badge/Medium-000000?style=for-the-badge&logo=medium&logoColor=white" alt="Medium" /></a>
     <a href="https://vishalpatil.hashnode.dev/" target="_blank"><img src="https://img.shields.io/badge/Hashnode-2962FF?style=for-the-badge&logo=hashnode&logoColor=white" alt="Hashnode" /></a>
     <a href="https://monkeytype.com/profile/VishalPatil" target="_blank"><img src="https://img.shields.io/badge/MonkeyType-E2B714?style=for-the-badge&logo=monkeytype&logoColor=black" alt="MonkeyType" /></a>
