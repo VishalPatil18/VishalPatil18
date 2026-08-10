@@ -129,3 +129,12 @@ Expert in RAG and building chatbots. To know more about me checkout VAi.<br>
     <a href="https://discord.gg/VishalPatil" target="_blank"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
   </div>
 </div>
+
+<h3 align="left">📊 Stats</h3>
+<div align="center">
+  <img align="center" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=vishalpatil18&theme=transparent&animation=draw&name=Vishal+Patil&title_color=ffffff&text_color=ffffff&icon_color=006aff" width="90%" />
+  <img align="center" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=vishalpatil18&theme=transparent&animation=draw&exclude=html%2Ccss&title_color=ffffff&text_color=ffffff&icon_color=006aff" width="44%" />
+  <img align="center" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=vishalpatil18&theme=transparent&animation=draw&exclude=html%2Ccss&title_color=ffffff&text_color=ffffff&icon_color=006aff" width="44%" />
+  <img align="center" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=vishalpatil18&theme=transparent&animation=draw&title_color=ffffff&text_color=ffffff&icon_color=006aff" width="44%" />
+  <img align="center" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=vishalpatil18&theme=transparent&animation=draw&utcOffset=-5&title_color=ffffff&text_color=ffffff&icon_color=006aff" width="44%" />
+</div>
