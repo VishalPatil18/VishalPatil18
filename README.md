@@ -4,7 +4,7 @@
 <p align="center">
 I'm an AI Software Engineer, GenAI Developer, Traveler and Gamer.<br>
 Expert in RAG and building chatbots. To know more about me checkout VAi.<br>
-<a href="https://v-ai.org/" target="_blank"><img src="https://img.shields.io/badge/VAi_-_Vishal's_Portfolio-red?style=for-the-badge&logo=chatbot&logoColor=white" alt="VAi-link" /></a>
+<a href="https://vishalpatil.tech/" target="_blank"><img src="https://img.shields.io/badge/Vishal's_Portfolio-red?style=for-the-badge&logo=chatbot&logoColor=white" alt="VAi-link" /></a>
 </p>
 
 <p align="center">
@@ -28,21 +28,21 @@ Expert in RAG and building chatbots. To know more about me checkout VAi.<br>
 <h3 align="left">💼 What I'm Up To</h3>
 
 - 🤖 **AI Software Engineer** at the **[Division of IT, University of Maryland](https://it.umd.edu/)** (Oct 2025 – Present)
-  - Building an end-to-end Config Evaluation feature to score chatbot configurations on demand via RAGAS.
-  - Reduced a manual evaluation workflow to a single click that returns 5 quality metrics in ~2 minutes, accelerating config iteration for the team.
-  - Refactored the DocReview platform, reducing code duplication by 70% with 90%+ test coverage
-  - Deployed a scalable chatbot inference service connecting GraphQL APIs, PostgreSQL/pgvector, and Neo4j knowledge graphs to improve RAG response speed and lower compute cost
-  - Built serverless data-sync pipelines pulling from Congress.gov and Federal Register APIs into DynamoDB
-  - Lead QA testing and browser automation with Playwright and Claude Code
+  - Bot conYigs went live untested, so I built RAGAS evaluations with auto-generated Q&A sets per bot, raising faithfulness from 0.83 to 0.91 (9.64% improvement).
+  - Vector search missed prerequisite chains, so I built spaCy Named Entity Recognition (NER) relation extraction into a Neo4j Graph across RAG pipelines for all the chatbots, improving multi-hop accuracy by 4.1%.
+  - Chatbot evaluation runs were manual and hard to compare, so I automated the process and created a dashboard with conYig diffs, cutting review time from 10 mins to 40 secs (94% developer time saved).
+  - Bug triage was manual, so I automated bug detection and Yixes using Playwright in CI/CD, and on every developer commit, Claude detects and Yixes bugs and creates merge requests for human approval.
+  - Manual evals didn’t scale, so I orchestrated an async SNS/SQS Lambda pipeline that runs question generation, RAG answering, scoring and storage in one click on AWS.
 - 🎓 Pursuing a **Master of Engineering in Software Engineering** at [**University of Maryland**](https://umd.edu/) (Jan 2025 – Dec 2026, GPA 3.78/4.0)
 - 🏦 Previously **Software Engineer I** at **[Bank of New York - BNY](https://www.bny.com/corporate/global/en.html)** and **Technology Consultant Intern** at **[PricewaterhouseCoopers - PwC](https://www.pwc.com/us/en.html)**
 
 <h3 align="left">🚀 Top Projects</h3>
 
+- **[Tomato](https://tomato.v-ai.org/)** - A Mac native browser with agents that plan tasks, verifies each action, and keeps the user in control.
+- **[vmarker](https://vmarker.tech/)** - Turn video's into searchable knowledge.
 - **[Heron](https://github.com/VishalPatil18/heron)** - Multimodal phishing detection using dual-tower CNNs in PyTorch, achieving 98.99% validation accuracy across text and metadata features.
 - **[ProBot](https://github.com/VishalPatil18/probot)** - SaaS for building personalized AI chatbots that represent job seekers and help recruiters screen candidates instantly.
-- **[vmarker](https://vmarker.tech/)** - Turn video's into searchable knowledge.
-- **[throughspec](https://github.com/VishalPatil18/throughspec)** - A scaffolding kit that turns Claude Code into a deterministic, spec-first SDLC.
+- **[Throughspec](https://github.com/VishalPatil18/throughspec)** - A scaffolding kit that turns Claude Code into a deterministic, spec-first SDLC.
 - **[Codistant](https://github.com/VishalPatil18/cf_ai_codistant)** - Edge-native AI programming assistant on Cloudflare using Llama 3.3 70B and TypeScript, with real-time SSE streaming and persistent multi-turn histories via Durable Objects and SQLite.
 
 <h3 align="left">📊 Impact</h3>
@@ -118,7 +118,7 @@ Expert in RAG and building chatbots. To know more about me checkout VAi.<br>
 <h3 align="left">🧩 Socials</h3>
 <div align="center">
   <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:560px; margin:0 auto;">
-    <a href="https://v-ai.org/" target="_blank"><img src="https://img.shields.io/badge/VAi_Vishal's_Portfolio-red?style=for-the-badge&logo=chatbot&logoColor=white" alt="VAi-link" /></a>
+    <a href="https://vishalpatil.tech/" target="_blank"><img src="https://img.shields.io/badge/Vishal's_Portfolio-red?style=for-the-badge&logo=chatbot&logoColor=white" alt="Portfolio-link" /></a>
     <a href="https://linkedin.com/in/vishalrameshpatil" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=jovian&logoColor=white" alt="LinkedIn" /></a>
     <a href="mailto:hire.vishalpatil@gmail.com" target="_blank"><img src="https://img.shields.io/badge/hire.vishalpatil@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" /></a>
     <a href="https://huggingface.co/vishalpatil-18" target="_blank"><img src="https://img.shields.io/badge/HuggingFace-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
