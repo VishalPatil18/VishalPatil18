@@ -21,14 +21,12 @@ Expert in RAG and building chatbots. To know more about me checkout VAi.<br>
 <h3 align="left">📰 In the News</h3>
 
 - Featured on **CNBC News** for building **VAi**, an AI chatbot that talks to recruiters - [Read the article](https://www.cnbc.com/2026/04/30/these-2-job-seekers-built-ai-chatbots-to-talk-to-recruiters-for-them.html)
-- AWS Certified Solutions Architect (Associate) - [Certificate](https://www.credly.com/badges/e4b5a05a-0f4c-4d60-a479-0bde1e830cad/)
-- AWS Certified AI Practitioner - [Certificate](https://www.credly.com/badges/02541aa0-d45b-49eb-871f-5db2c1b2bd50/)
-- AWS Certified Cloud Practitioner - [Certificate](https://www.credly.com/badges/ab640d28-7967-4d64-b667-d1b3f83ff03b/)
+- 3x AWS Certified - [Badges](https://www.credly.com/users/vishal-patil.43e111ef/badges/credly)
 
 <h3 align="left">💼 What I'm Up To</h3>
 
 - 🤖 **AI Software Engineer** at the **[Division of IT, University of Maryland](https://it.umd.edu/)** (Oct 2025 – Present)
-  - Bot conYigs went live untested, so I built RAGAS evaluations with auto-generated Q&A sets per bot, raising faithfulness from 0.83 to 0.91 (9.64% improvement).
+  - Bot configs went live untested, so I built RAGAS evaluations with auto-generated Q&A sets per bot, raising faithfulness from 0.83 to 0.91 (9.64% improvement).
   - Vector search missed prerequisite chains, so I built spaCy Named Entity Recognition (NER) relation extraction into a Neo4j Graph across RAG pipelines for all the chatbots, improving multi-hop accuracy by 4.1%.
   - Chatbot evaluation runs were manual and hard to compare, so I automated the process and created a dashboard with conYig diffs, cutting review time from 10 mins to 40 secs (94% developer time saved).
   - Bug triage was manual, so I automated bug detection and Yixes using Playwright in CI/CD, and on every developer commit, Claude detects and Yixes bugs and creates merge requests for human approval.
