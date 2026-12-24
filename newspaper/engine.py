@@ -1,0 +1,109 @@
+"""Turns HTML cells into self-contained SVG files that a GitHub README can show.
+
+A README cannot have clickable areas inside one SVG, so the page is cut into rows
+and cells. Every cell is its own SVG, and linked cells are wrapped in <a>."""
+import base64, functools, html, json, math, pathlib, re, subprocess, tempfile, urllib.parse, urllib.request
+from xml.dom import minidom
+
+ASSETS = pathlib.Path(__file__).parent / "assets"
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"  # only used to measure heights
+UA = "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+SVGNS = 'xmlns="http://www.w3.org/2000/svg"'
+WIDTH, MARGIN = 900, 32  # page width and outer margin
+
+INK, PAPER = "#171614", "#f3f2ef"
+FONTS = {"h": "EB Garamond:wght@500", "b": "EB Garamond", "i": "EB Garamond:ital@1",
+         "s": "EB Garamond:wght@700", "m": "UnifrakturMaguntia"}
+CSS = f"""
+.cell{{display:flex;flex-direction:column;overflow:hidden;text-rendering:optimizeLegibility;background:{PAPER};color:{INK};font:16px/1.5 'b',Georgia,serif}}
+.cell *{{box-sizing:border-box;margin:0;padding:0}}
+.cell h1,.cell h2,.cell h3,.cell h4{{font-weight:400}}
+.j{{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}.c{{text-align:center}}
+.kick{{font:12px 'b';letter-spacing:.24em;text-transform:uppercase}}
+.cap:first-letter{{float:left;font:62px/.86 'h';padding:4px 8px 0 0}}
+h3{{font:26px/1.15 'h';text-transform:uppercase}}
+.sec{{font:15px 's';letter-spacing:.34em;text-transform:uppercase;text-align:center;border-top:4px double;border-bottom:1px solid;padding:7px}}
+.frame{{border:1px solid;background:#fff;overflow:hidden}}
+.frame img{{display:block;width:100%;height:100%;object-fit:cover}}
+.tag{{border:1px solid;font:13px 's';padding:1px 8px;white-space:nowrap}}
+.chips{{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0 13px}}
+.chip{{display:flex;align-items:center;gap:7px;border:1px solid currentColor;padding:7px 13px;font:14px 's'}}
+.btn{{display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid {INK};height:64px}}
+.btn small{{font:11px 'b';letter-spacing:.2em;text-transform:uppercase}}
+.btn b{{font:19px 's';font-weight:400;display:flex;gap:8px;align-items:center;white-space:nowrap}}
+.solid{{background:{INK};color:{PAPER}}}
+.num{{background:{INK};color:{PAPER};flex:1;padding:14px 6px 16px;text-align:center}}
+.num .n{{font:52px/1.15 'h'}}
+@keyframes rot{{0%,28%{{opacity:1}}34%,94%{{opacity:0}}100%{{opacity:1}}}}
+.rot{{position:absolute;left:0;right:0;opacity:0;animation:rot 12s infinite}}
+@media (prefers-reduced-motion:reduce){{.cell *{{animation:none!important}}.rot:first-child{{opacity:1}}}}
+"""
+
+# ---------------------------------------------------------------- assets from disk and web
+def get(url):
+    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=30).read()
+
+def pic(name, style):
+    data = base64.b64encode((ASSETS / f"{name}.webp").read_bytes()).decode()
+    return f'<img src="data:image/webp;base64,{data}" alt="" style="{style}"/>'
+
+@functools.cache
+def icon(ref, size=None):
+    """ref is "si:<simple icon slug>" or "mdi:<material design icon name>"."""
+    kind, name = ref.split(":")
+    base, default = {"si": ("simple-icons@13/icons", 14), "mdi": ("@mdi/svg@7.4.47/svg", 15)}[kind]
+    d = re.search(r'<path d="([^"]+)"', get(f"https://cdn.jsdelivr.net/npm/{base}/{name}.svg").decode()).group(1)
+    size = size or default
+    return f'<svg {SVGNS} viewBox="0 0 24 24" width="{size}" height="{size}" fill="currentColor"><path d="{d}"/></svg>'
+
+@functools.cache
+def _font_face(alias, spec, chars):
+    family, _, axis = spec.partition(":")
+    query = family.replace(" ", "+") + (":" + axis if axis else "")
+    sheet = get(f"https://fonts.googleapis.com/css2?family={query}&text={urllib.parse.quote(chars)}").decode()
+    data = base64.b64encode(get(re.search(r"url\((https:[^)]+)\)", sheet).group(1))).decode()
+    return f"@font-face{{font-family:'{alias}';src:url(data:font/woff2;base64,{data}) format('woff2')}}"
+
+def _fonts(markup):
+    """Embed only the characters this markup uses, which keeps each file small."""
+    plain = html.unescape(re.sub(r"<style.*?</style>|<[^>]+>", " ", markup, flags=re.S))
+    chars = "".join(sorted(set(plain + plain.upper()) - {"\n"}))
+    return "".join(_font_face(alias, spec, chars) for alias, spec in FONTS.items())
+
+# ---------------------------------------------------------------- layout
+def cell(body, href="", alt="", w=WIDTH, name=None):
+    """One image of the page. Give it a name to get a stable file name."""
+    return {"w": w, "html": body, "href": href, "alt": alt, "name": name}
+
+def pad(body, i=0, n=1, gap=14, v="14px"):
+    """Page margin on the outer edges of a row, a gutter between cells."""
+    left, right = (MARGIN if i == 0 else gap), (MARGIN if i == n - 1 else gap)
+    return f'<div style="padding:{v} {right}px {v} {left}px;flex:1;display:flex;flex-direction:column">{body}</div>'
+
+# ---------------------------------------------------------------- output
+def measure(cells):
+    """Natural height of every cell, from one headless Chrome pass."""
+    body = "".join(f'<div class="cell" style="width:{c["w"]}px">{c["html"]}</div>' for c in cells)
+    doc = (f'<!doctype html><meta charset="utf-8"><title>-</title><style>{_fonts(body)}{CSS}</style><body style="margin:0" lang="en">{body}'
+           '<script>document.body.offsetHeight;document.fonts.ready.then(()=>document.title="H="+JSON.stringify([...document.querySelectorAll("body>.cell")].map(e=>e.getBoundingClientRect().height)))</script>')
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / "m.html"
+        f.write_text(doc)
+        dom = subprocess.run([CHROME, "--headless", "--disable-gpu", "--virtual-time-budget=8000", "--dump-dom", f.as_uri()],
+                             capture_output=True, text=True, timeout=120).stdout
+    return json.loads(re.search(r"<title>H=(.*?)</title>", dom).group(1))
+
+def svg(c, h):
+    w = c["w"]
+    body = (f'<div xmlns="http://www.w3.org/1999/xhtml" lang="en"><style>{_fonts(c["html"])}{CSS}</style>'
+            f'<div class="cell" style="width:{w}px;height:{h}px">{c["html"]}</div></div>')
+    out = (f'<svg {SVGNS} viewBox="0 0 {w:g} {h}" width="{w:g}" height="{h}" role="img"><title>{html.escape(html.unescape(c["alt"]))}</title>'
+           f'<foreignObject width="{w:g}" height="{h}">{body}</foreignObject></svg>')
+    minidom.parseString(out)  # GitHub shows a broken image for invalid XML
+    return out
+
+def tag(c, src):
+    width = math.floor(c["w"] / WIDTH * 100000) / 1000
+    img = f'<img src="{src}" width="{width:g}%" align="top" alt="{html.escape(html.unescape(c["alt"]))}" />'
+    # <picture> stops GitHub from turning an unlinked image into a link to the file
+    return f'<a href="{c["href"]}">{img}</a>' if c["href"] else f"<picture>{img}</picture>"
