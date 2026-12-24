@@ -10,6 +10,7 @@ The profile README is generated. Do not edit `../README.md` or `img/` by hand.
 | Portrait and its labels' positions | `portrait.py` |
 | Colours, fonts, shared styles | `engine.py` |
 | Project logos and cards, badges | `assets/` (`.webp`) |
+| Masthead font (Old London, by Dieter Steffmann) | `assets/OldLondon.ttf` |
 
 Then, from the repository root:
 

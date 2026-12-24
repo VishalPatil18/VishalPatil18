@@ -2,7 +2,7 @@
 import datetime, re
 
 import content as C
-from engine import INK, PAPER, SVGNS, WIDTH, cell, get, pad
+from engine import INK, MARGIN, PAPER, SVGNS, WIDTH, cell, get, pad
 
 MONTHS = 8  # how far back the contributions line goes
 # colour is kept for progress: red, yellow, blue, then green
@@ -15,8 +15,8 @@ def _box(body, i, n, w, href, alt, name=None):
     inner = f'<div style="border:1px solid {INK};flex:1;display:flex;flex-direction:column;padding:14px 16px">{body}</div>'
     return cell(pad(inner, i, n, gap=6, v="6px"), href, alt, w=w, name=name)
 
-def _figure(value, label, note, size, colour=INK):
-    return (f'<p class="kick">{label}</p><p style="font:{size}px/1.05 \'h\';color:{colour};padding:2px 0">{value}</p>'
+def _figure(value, label, note, size):
+    return (f'<p class="kick">{label}</p><p style="font:{size}px/1.05 \'h\';padding:2px 0">{value}</p>'
             f'<p style="font:italic 16px/1.3 \'i\'">{note}</p>')
 
 def _marks(shapes, seconds=1.4):
@@ -25,7 +25,7 @@ def _marks(shapes, seconds=1.4):
 
 # ---------------------------------------------------------------- contributions: real weekly line
 def weekly_contributions():
-    """-> (total, [(first day of week, count)]) for the last MONTHS months of the public profile calendar."""
+    """-> [(first day of week, count)] for the last MONTHS months of the public profile calendar."""
     page = get(f"https://github.com/users/{C.GITHUB_USER}/contributions").decode()
     days = {cid: datetime.date.fromisoformat(date) for date, cid in re.findall(r'data-date="([\d-]+)" id="(contribution-day-component-\d+-\d+)"', page)}
     today = max(days.values())
@@ -39,7 +39,15 @@ def weekly_contributions():
         first, so_far = weeks.get(week, (date, 0))
         weeks[week] = (min(first, date), so_far + (0 if count == "No" else int(count.replace(",", ""))))
     weeks = [weeks[k] for k in sorted(weeks)]
-    return f"{sum(count for _, count in weeks):,}", weeks
+    return weeks
+
+def total_contributions():
+    """Every contribution since the account was created, added up one calendar year at a time."""
+    total = 0
+    for year in range(C.GITHUB_SINCE, datetime.date.today().year + 1):
+        page = get(f"https://github.com/users/{C.GITHUB_USER}/contributions?from={year}-01-01&to={year}-12-31").decode()
+        total += int(re.search(rf"([\d,]+)\s+contributions?\s+in {year}", page).group(1).replace(",", ""))
+    return f"{total:,}"
 
 def _smooth(points):
     """A curve through the points that never overshoots them (monotone cubic)."""
@@ -52,7 +60,7 @@ def _smooth(points):
     return path
 
 def contributions(href):
-    total, weeks = weekly_contributions()
+    total, weeks = total_contributions(), weekly_contributions()
     w, base, tall = 800, 142, 112
     # not to scale: a root and a 3-week average stop one huge week flattening all the others
     roots = [count ** 0.4 for _, count in weeks]
@@ -71,45 +79,66 @@ def contributions(href):
              f'<path d="{line}" fill="none" stroke="{GREEN}" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g>')
     chart = _svg(w, 168, f'<g fill="{INK}">{grid}<g font-family="b" font-size="13">{months}</g></g>{curve}'
                          f'<path d="M0 {base + .5}H{w}" stroke="{INK}"/>')
-    body = f'<p class="kick">Contributions on GitHub</p><p style="font:72px/1.05 \'h\';color:{GREEN}">{total}</p>{chart}'
-    return _box(body, 0, 1, WIDTH, href, f"{total} GitHub contributions in the last {MONTHS} months", name="live-contributions")
+    body = f'<p class="kick">Contributions on GitHub</p><p style="font:72px/1.05 \'h\'">{total}</p>{chart}'
+    return _box(body, 0, 1, WIDTH, href, f"{total} GitHub contributions since {C.GITHUB_SINCE}", name="live-contributions")
 
-# ---------------------------------------------------------------- dials that count up from zero
-def _dial(i, stat):
+# ---------------------------------------------------------------- three peaks, heights to one scale
+def _peak(i, stat, colour, biggest, w):
+    """A hill that rises from flat, with its number counting up as it rides the summit."""
     value, label, note, url = stat
-    frames, high = 45, 60
-    strip = "".join(f'<text x="100" y="{(k - frames) * high + 44}" text-anchor="middle">{round(value * (1 - (1 - k / frames) ** 2)):,}+</text>'
+    frames, high, base, mid = 45, 58, 236, w / 2
+    top = base - 170 * value / biggest
+    hill = f"M8 {base}C{mid - 62} {base} {mid - 52} {top:.1f} {mid} {top:.1f}S{mid + 62} {base} {w - 8} {base}"
+    strip = "".join(f'<text x="{w / 2}" y="{(k - frames) * high + 46}" text-anchor="middle">{round(value * (1 - (1 - k / frames) ** 2)):,}+</text>'
                     for k in range(frames + 1))
-    ticks = _marks([f'<path d="M110 8v{18 if k % 5 == 0 else 11}" stroke="{INK}" stroke-width="{3 if k % 5 == 0 else 1.6}" transform="rotate({k * 6} 110 110)"/>'
-                    for k in range(60)], 3)
-    face = (f'<style>@keyframes count{{0%{{transform:translateY({frames * high}px);animation-timing-function:steps({frames})}}30%,100%{{transform:translateY(0)}}}}</style>'
-            f'{ticks}<circle cx="110" cy="110" r="79" fill="none" stroke="{INK}"/>'
-            f'<svg x="10" y="80" width="200" height="{high}"><g style="animation:count 10s infinite" font-family="h" font-size="46" fill="{INK}">{strip}</g></svg>')
-    body = (f'<div style="display:flex;justify-content:center">{_svg(220, 220, face)}</div>'
-            f'<p class="kick c" style="padding-top:8px">{label}</p><p class="c" style="font:italic 16px/1.3 \'i\'">{note}</p>')
-    inner = f'<div style="flex:1">{body}</div>'
-    return cell(pad(inner, i, 3, gap=6, v="12px"), url, f"{value:,}+ {label}: {note}", w=WIDTH // 3 if i < 2 else WIDTH - 2 * (WIDTH // 3))
+    ease = "cubic-bezier(.25,.46,.45,.94)"
+    art = (f'<style>@keyframes count{{0%{{transform:translateY({frames * high}px);animation-timing-function:steps({frames})}}30%,100%{{transform:translateY(0)}}}}'
+           f'@keyframes hill{{0%{{transform:scaleY(.01);animation-timing-function:{ease}}}30%,100%{{transform:scaleY(1)}}}}'
+           f'@keyframes ride{{0%{{transform:translateY({base - top:.1f}px);animation-timing-function:{ease}}}30%,100%{{transform:translateY(0)}}}}</style>'
+           f'<g style="transform-origin:0 {base}px;animation:hill 10s infinite"><path d="{hill}Z" fill="{colour}" fill-opacity=".16"/>'
+           f'<path d="{hill}" fill="none" stroke="{colour}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g>'
+           f'<path d="M0 {base}H{w}" stroke="{INK}"/>'
+           f'<g style="animation:ride 10s infinite"><svg x="0" y="{top - high - 8:.1f}" width="{w}" height="{high}">'
+           f'<g style="animation:count 10s infinite" font-family="h" font-size="50" fill="{INK}">{strip}</g></svg>'
+           f'<circle cx="{mid}" cy="{top:.1f}" r="5" fill="{PAPER}" stroke="{colour}" stroke-width="2.5"/></g>')
+    body = (f'{_svg(w, 238, art)}<p class="kick c" style="padding-top:8px">{label}</p>'
+            f'<p class="c" style="font:italic 16px/1.3 \'i\';min-height:21px;padding:0 8px">{note}</p>')
+    return cell(body, url, f"{value:,}+ {label}: {note}", w=w)
 
-def dials():
-    return [_dial(i, stat) for i, stat in enumerate((C.DOWNLOADS, C.PROBOT_USERS, C.TOMATO))]
+def peaks():
+    stats = (C.DOWNLOADS, C.PROBOT_USERS, C.TOMATO)
+    biggest = max(stat[0] for stat in stats)
+    each = (WIDTH - 2 * MARGIN) // 3
+    last = WIDTH - 2 * MARGIN - 2 * each
+    out = []
+    for i, (stat, colour) in enumerate(zip(stats, (BLUE, GREEN, RED))):
+        inner = last if i == 2 else each
+        c = _peak(i, stat, colour, biggest, inner - (i != 1))  # less the side border
+        left, right = MARGIN if i == 0 else 0, MARGIN if i == 2 else 0
+        sides = ("border-left:1px solid;" if i == 0 else "") + ("border-right:1px solid;" if i == 2 else "")
+        out.append(cell(f'<div style="padding:6px {right}px 6px {left}px;flex:1;display:flex;flex-direction:column">'
+                        f'<div style="flex:1;border-top:1px solid;border-bottom:1px solid;{sides}padding:12px 0 8px">{c["html"]}</div></div>',
+                        c["href"], c["alt"], w=inner + left + right))
+    return out
 
 # ---------------------------------------------------------------- experience timeline
 def experience():
     years, label, note, url = C.EXPERIENCE
-    career, column, y = C.CAREER + [C.NEXT], 200, 74
+    career, widths, y = C.CAREER + [C.NEXT], (164, 136, 166, 120), 74  # sized to the longest text in each
     stops = ""
     for i, (name, short, role, dates) in enumerate(career):
-        x, nxt = column * i + column // 2, i == len(career) - 1
-        stops += ((f'<path d="M{column * i} 8V140" stroke="{INK}" stroke-opacity=".3" stroke-dasharray="2 4"/>' if i else "")
-                  + (f'<circle class="ping" cx="{x}" cy="{y}" r="11" fill="none" stroke="{INK}" stroke-width="2"/>' if nxt else "")
+        x, nxt = sum(widths[:i]) + widths[i] // 2, i == len(career) - 1
+        stops += ((f'<circle class="ping" cx="{x}" cy="{y}" r="11" fill="none" stroke="{INK}" stroke-width="2"/>' if nxt else "")
                   + f'<circle cx="{x}" cy="{y}" r="{11 if nxt else 8}" fill="{INK if nxt else PAPER}" stroke="{INK}" stroke-width="2"/>'
-                  f'<g text-anchor="middle"><text x="{x}" y="24" font-family="h" font-size="17">{name}</text>'
+                  f'<g text-anchor="middle"><text x="{x}" y="24" font-family="h" font-size="15">{name}</text>'
                   f'<text x="{x}" y="45" font-family="b" font-size="14">{short}</text>'
                   f'<text x="{x}" y="108" font-family="i" font-size="15">{role}</text>'
                   f'<text x="{x}" y="128" font-family="b" font-size="13">({dates})</text></g>')
-    line = f'<path class="draw" d="M10 {y}H{column * len(career) - column // 2}" stroke="{INK}" stroke-width="2" stroke-dasharray="700"/>'
-    body = (f'<p class="kick">{label}</p><p style="font:54px/1.1 \'h\'">{years}+ <span style="font:italic 18px \'i\'">years, {note}</span></p>'
-            f'<div style="padding-top:10px">{_svg(column * len(career), 144, f"<g fill={chr(34)}{INK}{chr(34)}>{line}{stops}</g>")}</div>')
+    line = f'<path class="draw" d="M10 {y}H{sum(widths) - widths[-1] // 2}" stroke="{INK}" stroke-width="2" stroke-dasharray="700"/>'
+    total = (f'<div style="flex:1;text-align:center"><p style="font:76px/1 \'h\'">{years}+</p><p style="font:32px/1.1 \'h\'">years</p>'
+             f'<p style="font:italic 18px/1.3 \'i\';padding-top:4px">{note}</p></div>')
+    body = (f'<p class="kick">{label}</p><div style="display:flex;align-items:center;justify-content:space-between;padding-top:6px;margin:0 -4px">{total}'
+            f'{_svg(sum(widths), 144, f"<g fill={chr(34)}{INK}{chr(34)}>{line}{stops}</g>")}</div>')
     return _box(body, 0, 1, WIDTH, url, f"{years}+ years of experience: " + ", ".join(f"{n} {r}, {d}" for n, _, r, d in career))
 
 # ---------------------------------------------------------------- from the day job
@@ -137,7 +166,7 @@ def lineage():
                     for a, b in links)
     dots = _marks([f'<circle cx="{x}" cy="{y}" r="{11 if i in (0, 3, 6) else 7}" fill="{BLUE if i in (0, 3, 6) else PAPER}" stroke="{BLUE}" stroke-width="2"/>'
                    for i, (x, y) in enumerate(nodes)])
-    body = (_figure(d["value"], f'{d["label"]} · {d["at"]}', d["note"], 66, BLUE) +
+    body = (_figure(d["value"], f'{d["label"]} · {d["at"]}', d["note"], 66) +
             f'<div style="margin-top:auto;padding-top:8px">{_svg(268, 142, wires + dots)}</div>')
     return _box(body, 1, 2, WIDTH - 540, C.EXPERIENCE[3], f'{d["value"]} {d["label"]} {d["note"]}')
 

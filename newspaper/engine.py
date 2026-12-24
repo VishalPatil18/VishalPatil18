@@ -13,7 +13,8 @@ WIDTH, MARGIN = 900, 32  # page width and outer margin
 
 INK, PAPER = "#171614", "#f4f7fb"
 FONTS = {"h": "EB Garamond:wght@500", "b": "EB Garamond", "i": "EB Garamond:ital@1",
-         "s": "EB Garamond:wght@700", "m": "UnifrakturMaguntia"}
+         "s": "EB Garamond:wght@700"}
+
 CSS = f"""
 .cell{{display:flex;flex-direction:column;overflow:hidden;text-rendering:optimizeLegibility;background:{PAPER};color:{INK};font:16px/1.5 'b',Georgia,serif}}
 .cell *{{box-sizing:border-box;margin:0;padding:0}}
@@ -75,11 +76,17 @@ def _font_face(alias, spec, chars):
     data = base64.b64encode(get(re.search(r"url\((https:[^)]+)\)", sheet).group(1))).decode()
     return f"@font-face{{font-family:'{alias}';src:url(data:font/woff2;base64,{data}) format('woff2')}}"
 
+def _masthead_face():
+    """Old London (Dieter Steffmann), the blackletter used for the paper's name."""
+    data = base64.b64encode((ASSETS / "OldLondon.ttf").read_bytes()).decode()
+    return f"@font-face{{font-family:'m';src:url(data:font/ttf;base64,{data}) format('truetype')}}"
+
 def _fonts(markup):
     """Embed only the characters this markup uses, which keeps each file small."""
     plain = html.unescape(re.sub(r"<style.*?</style>|<[^>]+>", " ", markup, flags=re.S))
     chars = "".join(sorted(set(plain + plain.upper()) - {"\n"}))
-    return "".join(_font_face(alias, spec, chars) for alias, spec in FONTS.items())
+    masthead = _masthead_face() if "'m'" in markup else ""
+    return masthead + "".join(_font_face(alias, spec, chars) for alias, spec in FONTS.items())
 
 # "opens a link" mark, set after the text of anything clickable
 LINK = (f'<svg {SVGNS} viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '

@@ -37,6 +37,6 @@ def portrait():
             f'<g transform="translate(43 75) scale(.327)"><g>{_move("0 0;0 -7;0 0", "0;0.5;1", 5)}{face["back"]}{face["base"]}'
             f'<g>{brows}{face["browL"]}{face["browR"]}</g><g fill="{INK}">{eyes}</g>{face["mouth"]}</g></g></g>'
             f'<rect x=".5" y=".5" width="419" height="405" fill="none" stroke="{INK}"/>'
-            + _note(14, 32, "start", left, "M34 66q2 70 52 106", 1.5)
+            + _note(14, 32, "start", left, "M34 66q4 130 68 164", 1.5)
             + _note(406, 32, "end", right, "M374 66q-20 58-70 60", 0)
-            + _note(14, 346, "start", coffee, "M44 324q22-38 92-34", 3) + '</svg>')
+            + _note(14, 346, "start", coffee, "M44 324q14-30 56-32", 3) + '</svg>')

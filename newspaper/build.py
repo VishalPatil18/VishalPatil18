@@ -39,7 +39,7 @@ def live_cells():
     cells = [
         figures.contributions(GITHUB),
         cell(pad(f'<div style="display:flex;align-items:center;border-top:1px solid;border-bottom:4px double;padding:6px 0">'
-                 f'<span class="kick" style="flex:1">{views} profile views</span><span style="font:30px \'m\'">{C.PAPER_NAME}</span>'
+                 f'<span class="kick" style="flex:1">{views} profile views</span><span style="font:30px \'m\';-webkit-text-stroke:.4px">{C.PAPER_NAME}</span>'
                  f'<span class="kick" style="flex:1;text-align:right">{C.PORTFOLIO.split("//")[1].strip("/")}{LINK}</span></div>', v="22px"),
              C.PORTFOLIO, f"{views} profile views. {C.PAPER_NAME}. Vishal's portfolio", name="live-footer"),
     ]
@@ -49,7 +49,7 @@ def live_cells():
 def header():
     run = "".join(f'<span class="kick" style="padding:0 20px;white-space:nowrap">✦ {t}</span>' for t in C.TICKER)
     masthead = full(f"""
-<h1 class="c" style="font:96px/1.25 'm'">{C.PAPER_NAME}</h1>
+<h1 class="c" style="font:96px/1.25 'm';-webkit-text-stroke:1.4px">{C.PAPER_NAME}</h1>
 <div class="solid" style="overflow:hidden;padding:6px 0"><div class="tick">{run}{run}</div></div>""",
                     C.PORTFOLIO, C.PAPER_NAME, v="18px")
 
@@ -68,7 +68,7 @@ def header():
     buttons = [
         button(0, "Résumé", "Check my CV", C.CV, "Check my CV"),
         button(1, "Portfolio", C.PORTFOLIO.split("//")[1].strip("/"), C.PORTFOLIO, "Vishal's portfolio"),
-        button(2, "Open to work", f"Full-time, {C.AVAILABLE_FROM}", C.MAIL, f"Open to work: full-time starting {C.AVAILABLE_FROM}"),
+        button(2, "Open to work", "Full-time", C.MAIL, "Open to full-time work"),
         button(3, "Open to relocate", "College Park, MD", "", "College Park, MD. Open to relocate"),
     ]
     return [masthead, intro, buttons]
@@ -77,7 +77,7 @@ def news():
     def story(i, item, style, visual):
         body = (f'<div style="flex:1;display:flex;flex-direction:column;{style}"><p class="kick">{item["kicker"]}</p>'
                 f'<h3 style="font-size:31px;margin:5px 0 10px">{item["title"]}</h3>{visual}'
-                f'<p class="j" style="font-size:17px;margin-top:8px">{item["text"]}</p><p style="font:italic 15px \'i\'">{item["footer"]}{LINK}</p></div>')
+                f'<p style="font:italic 15px \'i\';margin-top:8px">{item["footer"]}{LINK}</p></div>')
         return cell(pad(body, i, 2, gap=16 if i == 0 else 0), item["url"], item["alt"], w=WIDTH / 2)
 
     photo = f'<div class="frame" style="height:270px">{pic(C.CNBC["image"], "object-position:top")}</div>'
@@ -94,26 +94,25 @@ def news():
 
 def projects():
     cards = []
-    for i, (name, key, url, tags) in enumerate(C.PROJECTS):
-        labels = "".join(f'<span class="tag">{t}</span>' for t in tags)
+    for i, (name, key, url, chip) in enumerate(C.PROJECTS):
         body = (f'<div style="flex:1"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">'
-                f'{pic(key + "-logo", "width:34px;height:34px;object-fit:contain")}<h3>{name}</h3><div style="display:flex;gap:4px;margin-left:auto">{labels}</div></div>'
+                f'{pic(key + "-logo", "width:34px;height:34px;object-fit:contain")}<h3>{name}</h3><span class="tag" style="margin-left:auto">{chip}</span></div>'
                 f'<div class="frame" style="height:222px">{pic(key + "-card", "")}</div></div>')
-        cards.append(cell(pad(body, i % 2, 2, gap=9, v="10px"), url, f"{name}: {', '.join(tags)}", w=WIDTH / 2))
+        cards.append(cell(pad(body, i % 2, 2, gap=9, v="10px"), url, f"{name}: {chip}", w=WIDTH / 2))
     return [section("Work of Vishal")] + [cards[i:i + 2] for i in range(0, len(cards), 2)]
 
 def numbers(live):
     return [section("Impact of work done by Vishal"),
-            [live["live-contributions"]],
-            figures.dials(),
             [figures.experience()],
             [figures.passwords(), figures.lineage()],
             [figures.config_review(), figures.faithfulness(), figures.security()],
-            [figures.daily(), figures.heron()]]
+            [figures.daily(), figures.heron()],
+            figures.peaks(),
+            [live["live-contributions"]]]
 
 def footer(live):
-    heading = full(f'<div class="c" style="border-top:4px double;padding-top:22px"><p class="kick">Open for full-time opportunities starting {C.AVAILABLE_FROM}</p>'
-                   '<h2 style="font:46px/1.3 \'h\';text-transform:uppercase">Get in touch</h2><p style="font:italic 20px \'i\'">College Park. Open to relocate.</p></div>',
+    heading = full(f'<div class="c" style="border-top:4px double;padding-top:22px">'
+                   '<h2 style="font:46px/1.3 \'h\';text-transform:uppercase">Get in touch</h2><p style="font:italic 20px \'i\'">College Park, MD. Open to relocate.</p></div>',
                    alt="Get in touch")
     socials = [cell(pad(f'<div class="solid" style="display:flex;justify-content:center;align-items:center;gap:10px;padding:14px;font:15px \'s\';letter-spacing:.22em;text-transform:uppercase">{icon(ref, 17 if ref.startswith("mdi:") else None)}{n}</div>', i % 3, 3, gap=7, v="7px"),
                     url, n, w=WIDTH / 3) for i, (n, ref, url) in enumerate(C.SOCIALS)]
