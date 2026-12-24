@@ -6,8 +6,6 @@ Image keys (e.g. "tomato") name files in newspaper/assets/."""
 # ---------------------------------------------------------------- identity and links
 NAME = ("Vishal", "Patil")
 TAGLINE = "I turn coffee into code to automate manual workflows with AI agents."
-ROLES = [  # (Material Design Icon, label)
-    ("robot", "AI Engineer"), ("rocket-launch", "Indie Dev"), ("gamepad-variant", "Gamer"), ("airplane", "Traveller")]
 GITHUB_USER = "VishalPatil18"
 GITHUB_SINCE = 2020  # year the account was created; the contributions total counts from here
 PORTFOLIO = "https://vishalpatil.tech/"
@@ -25,13 +23,11 @@ PORTRAIT_NOTES = (["sharp eye", "for evals"], ["agents on", "the brain"], ["runs
 # ---------------------------------------------------------------- in the news
 CNBC = {
     "url": "https://www.cnbc.com/2026/04/30/these-2-job-seekers-built-ai-chatbots-to-talk-to-recruiters-for-them.html",
-    "kicker": "Press · CNBC", "title": "Featured in CNBC", "image": "cnbc",
-    "footer": "April 30, 2026 · Read the article", "alt": "Featured on CNBC News for building VAi"}
+    "kicker": "Press · CNBC · April 30, 2026", "title": "Featured in CNBC", "image": "cnbc", "alt": "Featured on CNBC News for building VAi"}
 CERTIFICATION = {
     "url": "https://www.credly.com/users/vishal-patil.43e111ef/badges/credly",
-    "kicker": "Certification · AWS", "title": "3x AWS Certified",
+    "kicker": "Certification · AWS · July 2026", "title": "3x AWS Certified",
     "badges": ["aws-saa", "aws-aip", "aws-ccp"],
-    "footer": "July 2026 · Badges on Credly",
     "alt": "3x AWS Certified: Solutions Architect Associate, AI Practitioner, Cloud Practitioner"}
 AWARDS = [  # three: (kicker, title, description)
     ("AWS · Oct 2026", "Breaking Barriers Hackathon Finalist",

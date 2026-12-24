@@ -30,6 +30,7 @@ h3{{font:26px/1.15 'h';text-transform:uppercase}}
 .btn small{{font:11px 'b';letter-spacing:.2em;text-transform:uppercase}}
 .btn b{{font:19px 's';font-weight:400;display:flex;gap:8px;align-items:center;white-space:nowrap}}
 .solid{{background:{INK};color:{PAPER}}}
+@keyframes typed{{from{{color:transparent}}}}
 @keyframes tick{{to{{transform:translateX(-50%)}}}}
 .tick{{display:flex;width:max-content;animation:tick 40s linear infinite}}
 @keyframes ink{{0%{{opacity:.12}}6%,94%{{opacity:1}}100%{{opacity:.12}}}}
