@@ -60,7 +60,7 @@ def header():
  <div style="flex:1;height:406px;display:flex;flex-direction:column;justify-content:space-between">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">{roles}</div>
   <h2 style="font:104px/.95 'h';text-transform:uppercase">{"<br/>".join(C.NAME)}</h2>
-  <p style="font:italic 24px/1.3 'i';border-bottom:1px solid;padding-bottom:10px">“{C.TAGLINE}”</p>
+  <p style="font:italic 24px/1.3 'i';padding-bottom:11px">“{C.TAGLINE}”</p>
  </div>
  <div style="width:420px;flex:none">{portrait()}</div>
 </div>""", alt=f"{FULL_NAME}. {' | '.join(t for _, t in C.ROLES)}. {C.TAGLINE} A drawing of Vishal.", v="4px")
