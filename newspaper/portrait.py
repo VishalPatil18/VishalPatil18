@@ -15,7 +15,7 @@ def _note(x, y, anchor, lines, path, delay):
             f'<animate attributeName="stroke-dashoffset" dur="9s" begin="{delay}s" repeatCount="indefinite" values="300;0;0;300" keyTimes="0;0.12;0.9;1"/></path>')
 
 def portrait():
-    """420x406 SVG: sunburst, face (raises brows, glances, blinks), labels, caption."""
+    """420x406 SVG: sunburst, face (raises brows, glances, blinks), labels."""
     face = {k: v.replace('fill="#000000"', f'fill="{INK}"') for k, v in json.loads((ASSETS / "face.json").read_text()).items()}
     brows = _move("0 0;0 -14;0 -14;0 0;0 0", "0;0.06;0.22;0.3;1")
     glance = _move("0 0;0 0;-7 0;-7 0;0 0;5 0;0 0", "0;0.3;0.34;0.55;0.6;0.8;1")
@@ -28,16 +28,15 @@ def portrait():
     rays = "".join(f'<path d="M0 0L{ray(a - 3.5)}L{ray(a + 3.5)}Z"/>' for a in range(0, 360, 15))
     left, right, coffee = C.PORTRAIT_NOTES
     return (f'<svg {SVGNS} viewBox="0 0 420 406" width="420" height="406">'
-            f'<defs><clipPath id="f"><rect x="1" y="1" width="418" height="378"/></clipPath>'
+            f'<defs><clipPath id="f"><rect x="1" y="1" width="418" height="404"/></clipPath>'
             f'<radialGradient id="g"><stop offset=".35" stop-color="{PAPER}" stop-opacity="0"/><stop offset="1" stop-color="{PAPER}"/></radialGradient></defs>'
             # backdrop
-            f'<g clip-path="url(#f)"><g transform="translate(210 230)"><g fill="#dddbd5">{rays}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"/></g></g>'
-            f'<rect x="0" y="0" width="420" height="380" fill="url(#g)"/>'
+            f'<g clip-path="url(#f)"><g transform="translate(210 250)"><g fill="#dddbd5">{rays}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"/></g></g>'
+            f'<rect x="0" y="0" width="420" height="406" fill="url(#g)"/>'
             # face, clipped by the frame so the shoulders sit on its bottom rule
-            f'<g transform="translate(43 49) scale(.327)"><g>{_move("0 0;0 -7;0 0", "0;0.5;1", 5)}{face["back"]}{face["base"]}'
+            f'<g transform="translate(43 75) scale(.327)"><g>{_move("0 0;0 -7;0 0", "0;0.5;1", 5)}{face["back"]}{face["base"]}'
             f'<g>{brows}{face["browL"]}{face["browR"]}</g><g fill="{INK}">{eyes}</g>{face["mouth"]}</g></g></g>'
-            f'<rect x=".5" y=".5" width="419" height="379" fill="none" stroke="{INK}"/>'
-            + _note(14, 32, "start", left, "M34 66q2 54 52 80", 1.5)
-            + _note(406, 32, "end", right, "M374 66q-20 34-70 34", 0)
-            + _note(14, 320, "start", coffee, "M44 298q22-38 92-34", 3) +
-            f'<text x="210" y="401" text-anchor="middle" font-family="i" font-size="16" fill="{INK}">{C.PORTRAIT_CAPTION}</text></svg>')
+            f'<rect x=".5" y=".5" width="419" height="405" fill="none" stroke="{INK}"/>'
+            + _note(14, 32, "start", left, "M34 66q2 70 52 106", 1.5)
+            + _note(406, 32, "end", right, "M374 66q-20 58-70 60", 0)
+            + _note(14, 346, "start", coffee, "M44 324q22-38 92-34", 3) + '</svg>')

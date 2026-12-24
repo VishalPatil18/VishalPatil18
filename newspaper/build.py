@@ -32,8 +32,8 @@ def subhead(title):
 def chips(items):
     return '<div class="chips">' + "".join(f'<span class="chip">{icon(i)}{t}</span>' for i, t in items) + "</div>"
 
-def button(i, kicker, label, href, alt, solid=False, name=None):
-    body = f'<div class="btn {"solid" if solid else ""}"><small>{kicker}</small><b>{label}</b></div>'
+def button(i, kicker, label, href, alt, name=None):
+    body = f'<div class="btn"><small>{kicker}</small><b>{label}</b></div>'
     return cell(pad(body, i, 4, gap=5, v="10px"), href, alt, w=WIDTH / 4, name=name)
 
 def stat(i, n, value, label, note, href, alt, name=None):
@@ -45,13 +45,12 @@ def stat(i, n, value, label, note, href, alt, name=None):
 
 # ---------------------------------------------------------------- live numbers
 def live_cells():
-    """The three cells that CI redraws, keyed by file name."""
+    """The two cells that CI redraws, keyed by file name."""
     views = re.findall(r">([\d,]+)<", get(VIEWS_URL).decode())[-1]
     views = f"{int(views.replace(',', '')):,}"
     page = get(f"https://github.com/users/{C.GITHUB_USER}/contributions").decode()
     contrib = re.search(r"([\d,]+)\s+contributions?\s+in the last year", page).group(1)
     cells = [
-        button(3, "Profile views", f"{views} ↗", GITHUB, f"Profile views: {views}", name="live-views-button"),
         stat(0, 4, views, "Profile views", "Readers of this page", GITHUB, f"{views} profile views", "live-views"),
         stat(1, 4, contrib, "Contributions", "On GitHub in the last year", GITHUB,
              f"{contrib} GitHub contributions in the last year", "live-contributions"),
@@ -59,14 +58,12 @@ def live_cells():
     return {c["name"]: c for c in cells}
 
 # ---------------------------------------------------------------- sections, top to bottom
-def header(live):
-    left, middle, right = C.DATELINE
-    ticker = "".join(f'<p class="rot c" style="animation-delay:{i * 4 - 12}s;font:italic 19px/27px \'i\'">{t}</p>' for i, t in enumerate(C.TICKER))
+def header():
+    run = "".join(f'<span class="kick" style="padding:0 20px;white-space:nowrap">✦ {t}</span>' for t in C.TICKER)
     masthead = full(f"""
-<div class="kick" style="display:flex;justify-content:space-between;border-top:1px solid;border-bottom:1px solid;padding:7px 0"><span>{left}</span><span>❦ &#160;{middle}&#160; ❦</span><span>{right}</span></div>
 <h1 class="c" style="font:96px/1.25 'm'">{C.PAPER_NAME}</h1>
-<div style="border-top:4px double;border-bottom:1px solid;padding:5px 0"><div style="position:relative;height:27px">{ticker}</div></div>""",
-                    C.PORTFOLIO, f"{C.PAPER_NAME}. {middle}.", v="18px")
+<div class="solid" style="overflow:hidden;padding:6px 0"><div class="tick">{run}{run}</div></div>""",
+                    C.PORTFOLIO, C.PAPER_NAME, v="18px")
 
     roles = "".join(f'<div class="solid" style="display:flex;align-items:center;gap:9px;padding:9px 12px;font:17px \'s\';letter-spacing:.08em;text-transform:uppercase;white-space:nowrap">{icon("mdi:" + i, 20)}{t}</div>'
                     for i, t in C.ROLES)
@@ -81,10 +78,10 @@ def header(live):
 </div>""", alt=f"{FULL_NAME}. {' | '.join(t for _, t in C.ROLES)}. {C.TAGLINE} A drawing of Vishal.", v="4px")
 
     buttons = [
-        button(0, "Résumé", "Check my CV ↗", C.CV, "Check my CV", solid=True),
-        button(1, "Website", "Vishal’s Portfolio ↗", C.PORTFOLIO, "Vishal's portfolio"),
+        button(0, "Résumé", "Check my CV", C.CV, "Check my CV"),
+        button(1, "Portfolio", C.PORTFOLIO.split("//")[1].strip("/"), C.PORTFOLIO, "Vishal's portfolio"),
         button(2, "Open to work", f"Full-time, {C.AVAILABLE_FROM}", C.MAIL, f"Open to work: full-time starting {C.AVAILABLE_FROM}"),
-        live["live-views-button"],
+        button(3, "Open to relocate", "College Park, MD", "", "College Park, MD. Open to relocate"),
     ]
     return [masthead, intro, buttons]
 
@@ -107,12 +104,11 @@ def news():
 def projects():
     cards = []
     for i, (name, key, url, tags) in enumerate(C.PROJECTS):
-        side = "border-left:1px solid;padding-left:16px" if i % 2 else "padding-right:2px"
         labels = "".join(f'<span class="tag">{t}</span>' for t in tags)
-        body = (f'<div style="flex:1;{side}"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">'
+        body = (f'<div style="flex:1"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">'
                 f'{pic(key + "-logo", "width:34px;height:34px;object-fit:contain")}<h3>{name}</h3><div style="display:flex;gap:4px;margin-left:auto">{labels}</div></div>'
                 f'<div class="frame" style="height:222px">{pic(key + "-card", "")}</div></div>')
-        cards.append(cell(pad(body, i % 2, 2, gap=0, v="10px"), url, f"{name}: {', '.join(tags)}", w=WIDTH / 2))
+        cards.append(cell(pad(body, i % 2, 2, gap=9, v="10px"), url, f"{name}: {', '.join(tags)}", w=WIDTH / 2))
     return [section("Built by the author")] + [cards[i:i + 2] for i in range(0, len(cards), 2)]
 
 def numbers(live):
@@ -153,7 +149,7 @@ def write(name, c, height):
 
 def build():
     live = live_cells()
-    rows = header(live) + news() + projects() + numbers(live) + experience() + off_the_record() + footer()
+    rows = header() + news() + projects() + numbers(live) + experience() + off_the_record() + footer()
     heights = iter(measure([c for row in rows for c in row]))
     jobs = []
     for n, row in enumerate(rows):

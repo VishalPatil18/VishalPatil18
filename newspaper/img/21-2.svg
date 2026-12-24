@@ -18,7 +18,7 @@ h3{font:26px/1.15 'h';text-transform:uppercase}
 .solid{background:#171614;color:#f3f2ef}
 .num{background:#171614;color:#f3f2ef;flex:1;padding:14px 6px 16px;text-align:center}
 .num .n{font:52px/1.15 'h'}
-@keyframes rot{0%,28%{opacity:1}34%,94%{opacity:0}100%{opacity:1}}
-.rot{position:absolute;left:0;right:0;opacity:0;animation:rot 12s infinite}
-@media (prefers-reduced-motion:reduce){.cell *{animation:none!important}.rot:first-child{opacity:1}}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tick{display:flex;width:max-content;animation:tick 24s linear infinite}
+@media (prefers-reduced-motion:reduce){.cell *{animation:none!important}}
 </style><div class="cell" style="width:300.0px;height:61px"><div style="padding:7px 32px 7px 7px;flex:1;display:flex;flex-direction:column"><div class="solid" style="display:flex;justify-content:center;align-items:center;gap:10px;padding:14px;font:15px 's';letter-spacing:.22em;text-transform:uppercase"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M19,10H17V8H19M19,13H17V11H19M16,10H14V8H16M16,13H14V11H16M16,17H8V15H16M7,10H5V8H7M7,13H5V11H7M8,11H10V13H8M8,8H10V10H8M11,11H13V13H11M11,8H13V10H11M20,5H4C2.89,5 2,5.89 2,7V17A2,2 0 0,0 4,19H20A2,2 0 0,0 22,17V7C22,5.89 21.1,5 20,5Z"/></svg>Monkeytype</div></div></div></div></foreignObject></svg>

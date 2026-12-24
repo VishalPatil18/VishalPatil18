@@ -34,9 +34,9 @@ h3{{font:26px/1.15 'h';text-transform:uppercase}}
 .solid{{background:{INK};color:{PAPER}}}
 .num{{background:{INK};color:{PAPER};flex:1;padding:14px 6px 16px;text-align:center}}
 .num .n{{font:52px/1.15 'h'}}
-@keyframes rot{{0%,28%{{opacity:1}}34%,94%{{opacity:0}}100%{{opacity:1}}}}
-.rot{{position:absolute;left:0;right:0;opacity:0;animation:rot 12s infinite}}
-@media (prefers-reduced-motion:reduce){{.cell *{{animation:none!important}}.rot:first-child{{opacity:1}}}}
+@keyframes tick{{to{{transform:translateX(-50%)}}}}
+.tick{{display:flex;width:max-content;animation:tick 24s linear infinite}}
+@media (prefers-reduced-motion:reduce){{.cell *{{animation:none!important}}}}
 """
 
 # ---------------------------------------------------------------- assets from disk and web

@@ -16,11 +16,10 @@ AVAILABLE_FROM = "Jan 2027"
 
 # ---------------------------------------------------------------- masthead and portrait
 PAPER_NAME = "The Vishal Times"
-DATELINE = ("College Park", "All about Vishal in the news", "Open to relocate")
-TICKER = [  # exactly three lines, shown in turn
-    "Featured on CNBC News for building VAi", "3x AWS Certified", "Open to full-time roles starting Jan 2027"]
+TICKER = [  # scrolls right to left in the black strip
+    "Featured on CNBC News for building VAi", "3x AWS Certified", "Open to full-time roles starting Jan 2027",
+    "College Park, open to relocate"]
 PORTRAIT_NOTES = (["sharp eye", "for evals"], ["agents on", "the brain"], ["runs on", "coffee"])
-PORTRAIT_CAPTION = "Fig. 1. The engineer himself."
 
 # ---------------------------------------------------------------- in the news
 CNBC = {
@@ -36,12 +35,12 @@ CERTIFICATION = {
     "footer": "Badges on Credly ↗",
     "alt": "3x AWS Certified: Solutions Architect Associate, AI Practitioner, Cloud Practitioner"}
 AWARDS = [  # three: (kicker, title, description)
+    ("AWS · Oct 2026", "Breaking Barriers Hackathon Finalist",
+     "Finished in the top 10 among more than 200 teams in the US region."),
     ("Schindler · Oct 2019", "Schindler Igniting Minds Scholarship",
      "Top 30 across India. Sponsored my Bachelor of Technology at VJTI, Mumbai."),
     ("Publicis Sapient · Jul 2022", "Jumpstart 2022",
      "Selected through a nationwide hackathon, Top 200 of 28,000+. Delhi."),
-    ("AWS · US region", "Breaking Barriers Hackathon Finalist",
-     "Finished in the top 10 among more than 200 teams in the US region."),
 ]
 
 # ---------------------------------------------------------------- projects (two per row)

@@ -18,7 +18,7 @@ h3{font:26px/1.15 'h';text-transform:uppercase}
 .solid{background:#171614;color:#f3f2ef}
 .num{background:#171614;color:#f3f2ef;flex:1;padding:14px 6px 16px;text-align:center}
 .num .n{font:52px/1.15 'h'}
-@keyframes rot{0%,28%{opacity:1}34%,94%{opacity:0}100%{opacity:1}}
-.rot{position:absolute;left:0;right:0;opacity:0;animation:rot 12s infinite}
-@media (prefers-reduced-motion:reduce){.cell *{animation:none!important}.rot:first-child{opacity:1}}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tick{display:flex;width:max-content;animation:tick 24s linear infinite}
+@media (prefers-reduced-motion:reduce){.cell *{animation:none!important}}
 </style><div class="cell" style="width:225.0px;height:148px"><div style="padding:0px 14px 0px 14px;flex:1;display:flex;flex-direction:column"><div class="num" style="border-left:1px solid #f3f2ef;margin:0 -14px 0 -14px;"><div class="n">8,000+</div><p class="kick">Downloads</p><p style="font:italic 15px/1.3 'i';padding-top:3px">ProBot and Throughspec on npm and PyPI</p></div></div></div></div></foreignObject></svg>
