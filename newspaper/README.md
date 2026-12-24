@@ -4,11 +4,11 @@ The profile README is generated. Do not edit `../README.md` or `img/` by hand.
 
 | To change | Edit |
 | --- | --- |
-| Text, links, numbers, projects, jobs, socials | `content.py` |
+| Text, links, numbers, projects, socials | `content.py` |
 | Layout of a section | `build.py` |
 | Portrait and its labels' positions | `portrait.py` |
 | Colours, fonts, shared styles | `engine.py` |
-| Logos, project cards, badges | `assets/` (`.webp`) |
+| Project logos and cards, badges | `assets/` (`.webp`) |
 
 Then, from the repository root:
 
@@ -17,4 +17,4 @@ python3 newspaper/build.py          # needs network and Google Chrome
 ```
 
 `.github/workflows/live-stats.yml` runs `build.py --live` every 6 hours to redraw
-profile views and contributions, and commits the result. Pull before you edit.
+profile views (including the footer) and contributions, and commits the result. Pull before you edit.

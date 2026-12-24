@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.dont_write_bytecode = True
 import content as C
-from engine import PAPER, WIDTH, cell, get, icon, measure, pad, pic, svg, tag
+from engine import LINK, PAPER, WIDTH, cell, get, icon, measure, pad, pic, svg, tag
 from portrait import portrait
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -24,13 +24,7 @@ def full(body, href="", alt="", v="14px"):
     return [cell(pad(body, v=v), href, alt)]
 
 def section(title):
-    return full(f'<p class="sec">{title}</p>', alt=title)
-
-def subhead(title):
-    return f'<h3 style="border-top:1px solid;border-bottom:1px solid;padding:8px 0;margin-bottom:4px">{title}</h3>'
-
-def chips(items):
-    return '<div class="chips">' + "".join(f'<span class="chip">{icon(i)}{t}</span>' for i, t in items) + "</div>"
+    return [cell(pad(f'<p class="sec" style="margin-top:34px">{title}</p>'), alt=title)]
 
 def button(i, kicker, label, href, alt, name=None):
     body = f'<div class="btn"><small>{kicker}</small><b>{label}</b></div>'
@@ -45,7 +39,7 @@ def stat(i, n, value, label, note, href, alt, name=None):
 
 # ---------------------------------------------------------------- live numbers
 def live_cells():
-    """The two cells that CI redraws, keyed by file name."""
+    """The cells that CI redraws, keyed by file name."""
     views = re.findall(r">([\d,]+)<", get(VIEWS_URL).decode())[-1]
     views = f"{int(views.replace(',', '')):,}"
     page = get(f"https://github.com/users/{C.GITHUB_USER}/contributions").decode()
@@ -54,6 +48,10 @@ def live_cells():
         stat(0, 4, views, "Profile views", "Readers of this page", GITHUB, f"{views} profile views", "live-views"),
         stat(1, 4, contrib, "Contributions", "On GitHub in the last year", GITHUB,
              f"{contrib} GitHub contributions in the last year", "live-contributions"),
+        cell(pad(f'<div style="display:flex;align-items:center;border-top:1px solid;border-bottom:4px double;padding:6px 0">'
+                 f'<span class="kick" style="flex:1">{views} profile views</span><span style="font:30px \'m\'">{C.PAPER_NAME}</span>'
+                 f'<span class="kick" style="flex:1;text-align:right">{C.PORTFOLIO.split("//")[1].strip("/")}{LINK}</span></div>', v="22px"),
+             C.PORTFOLIO, f"{views} profile views. {C.PAPER_NAME}. Vishal's portfolio", name="live-footer"),
     ]
     return {c["name"]: c for c in cells}
 
@@ -89,12 +87,15 @@ def news():
     def story(i, item, style, visual):
         body = (f'<div style="flex:1;display:flex;flex-direction:column;{style}"><p class="kick">{item["kicker"]}</p>'
                 f'<h3 style="font-size:31px;margin:5px 0 10px">{item["title"]}</h3>{visual}'
-                f'<p class="j" style="font-size:17px;margin-top:8px">{item["text"]}</p><p style="font:italic 15px \'i\'">{item["footer"]}</p></div>')
+                f'<p class="j" style="font-size:17px;margin-top:8px">{item["text"]}</p><p style="font:italic 15px \'i\'">{item["footer"]}{LINK}</p></div>')
         return cell(pad(body, i, 2, gap=16 if i == 0 else 0), item["url"], item["alt"], w=WIDTH / 2)
 
     photo = f'<div class="frame" style="height:270px">{pic(C.CNBC["image"], "object-position:top")}</div>'
-    badges = "".join(pic(n, "width:126px;height:126px") for n in C.CERTIFICATION["badges"])
-    badges = f'<div class="frame" style="height:270px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px 22px">{badges}</div>'
+    # honeycomb, two over one: the hexagons touch, which lets them be as big as the frame allows
+    spots = [("-145px", 0), ("-11px", 0), ("-78px", 113)]
+    badges = "".join(pic(n, f"position:absolute;left:calc(50% + {x});top:{y}px;width:156px;height:156px")
+                     for n, (x, y) in zip(C.CERTIFICATION["badges"], spots))
+    badges = f'<div class="frame" style="height:270px;position:relative">{badges}</div>'
     awards = [cell(pad(f'<div class="c" style="border:1px solid;padding:12px 14px;flex:1"><p class="kick" style="letter-spacing:.14em">{k}</p><h3 style="font-size:19px;margin:8px 0">{n}</h3><p style="font-size:15px;line-height:1.4">{d}</p></div>', i, 3, gap=6, v="8px"),
                    alt=f"{n}. {d}", w=WIDTH / 3) for i, (k, n, d) in enumerate(C.AWARDS)]
     return [section("In the news"),
@@ -109,7 +110,7 @@ def projects():
                 f'{pic(key + "-logo", "width:34px;height:34px;object-fit:contain")}<h3>{name}</h3><div style="display:flex;gap:4px;margin-left:auto">{labels}</div></div>'
                 f'<div class="frame" style="height:222px">{pic(key + "-card", "")}</div></div>')
         cards.append(cell(pad(body, i % 2, 2, gap=9, v="10px"), url, f"{name}: {', '.join(tags)}", w=WIDTH / 2))
-    return [section("Built by the author")] + [cards[i:i + 2] for i in range(0, len(cards), 2)]
+    return [section("Work of Vishal")] + [cards[i:i + 2] for i in range(0, len(cards), 2)]
 
 def numbers(live):
     top = [live["live-views"], live["live-contributions"]]
@@ -117,31 +118,13 @@ def numbers(live):
     bottom = [stat(i, 3, v, label, note, url, f"{v} {label}: {note}") for i, (v, label, note, url) in enumerate(C.STATS_BOTTOM)]
     return [section("By the numbers"), top, bottom]
 
-def experience():
-    title = full(f'<h2 class="c" style="font:42px/1.15 \'h\';text-transform:uppercase">{C.HEADLINE}</h2><p class="c" style="font:italic 19px \'i\'">{C.BYLINE}</p>',
-                 C.ARTICLE_URL, C.HEADLINE, v="8px")
-    subsections = "".join(f'<div style="break-inside:avoid"><h4 class="kick" style="margin:10px 0 3px">{a}</h4><p>{t}</p></div>' for a, t in C.STORY)
-    article = full(f'<div class="j" style="column-count:3;column-gap:28px;column-rule:1px solid"><p class="cap">{C.LEAD}</p>{subsections}</div>',
-                   alt=" ".join([C.LEAD] + [t for _, t in C.STORY]))
-    employers = [cell(pad(f'<div class="c" style="flex:1;{"border-left:1px solid;" if i else ""}padding:0 8px"><div class="frame" style="height:110px;display:flex;justify-content:center;align-items:center">{pic(logo, "width:104px;height:104px;object-fit:contain")}</div><h3 style="font-size:19px;margin:8px 0 3px">{n}</h3><p style="line-height:1.4">{role}</p><p style="font:italic 15px \'i\'">{when} ↗</p></div>', i, 3, gap=0),
-                      url, f"{n}: {role}", w=WIDTH / 3) for i, (logo, n, role, when, url) in enumerate(C.EMPLOYERS)]
-    return [section("Experience"), title, article, employers]
-
-def off_the_record():
-    names = lambda items: ", ".join(t for _, t in items)
-    halves = [cell(pad(subhead(title) + chips(items), i, 2, gap=16), alt=f"{title}: {names(items)}", w=WIDTH / 2)
-              for i, (title, items) in enumerate([("Favourite tech", C.FAVOURITE_TECH), ("Interests", C.INTERESTS)])]
-    return [section("Off the record"), halves, full(subhead("Tools I use") + chips(C.TOOLS), alt=f"Tools I use: {names(C.TOOLS)}")]
-
-def footer():
+def footer(live):
     heading = full(f'<div class="c" style="border-top:4px double;padding-top:22px"><p class="kick">Open for full-time opportunities starting {C.AVAILABLE_FROM}</p>'
                    '<h2 style="font:46px/1.3 \'h\';text-transform:uppercase">Get in touch</h2><p style="font:italic 20px \'i\'">College Park. Open to relocate.</p></div>',
                    alt="Get in touch")
     socials = [cell(pad(f'<div class="solid" style="display:flex;justify-content:center;align-items:center;gap:10px;padding:14px;font:15px \'s\';letter-spacing:.22em;text-transform:uppercase">{icon(ref, 17 if ref.startswith("mdi:") else None)}{n}</div>', i % 3, 3, gap=7, v="7px"),
                     url, n, w=WIDTH / 3) for i, (n, ref, url) in enumerate(C.SOCIALS)]
-    colophon = [cell(pad(f'<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid;border-bottom:4px double;padding:6px 0"><span class="kick">{FULL_NAME}</span><span style="font:30px \'m\'">{C.PAPER_NAME}</span><span class="kick">{C.PORTFOLIO.split("//")[1].strip("/")} ↗</span></div>', v="22px"),
-                     C.PORTFOLIO, "Vishal's portfolio")]
-    return [heading] + [socials[i:i + 3] for i in range(0, len(socials), 3)] + [colophon]
+    return [heading] + [socials[i:i + 3] for i in range(0, len(socials), 3)] + [[live["live-footer"]]]
 
 # ---------------------------------------------------------------- render
 def write(name, c, height):
@@ -149,7 +132,7 @@ def write(name, c, height):
 
 def build():
     live = live_cells()
-    rows = header() + news() + projects() + numbers(live) + experience() + off_the_record() + footer()
+    rows = header() + news() + projects() + numbers(live) + footer(live)
     heights = iter(measure([c for row in rows for c in row]))
     jobs = []
     for n, row in enumerate(rows):
