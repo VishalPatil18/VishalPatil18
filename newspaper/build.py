@@ -38,7 +38,6 @@ def live_cells():
     views = f"{int(views.replace(',', '')):,}"
     cells = [
         figures.contributions(GITHUB),
-        figures.views(views, GITHUB),
         cell(pad(f'<div style="display:flex;align-items:center;border-top:1px solid;border-bottom:4px double;padding:6px 0">'
                  f'<span class="kick" style="flex:1">{views} profile views</span><span style="font:30px \'m\'">{C.PAPER_NAME}</span>'
                  f'<span class="kick" style="flex:1;text-align:right">{C.PORTFOLIO.split("//")[1].strip("/")}{LINK}</span></div>', v="22px"),
@@ -106,12 +105,11 @@ def projects():
 def numbers(live):
     return [section("Impact of work done by Vishal"),
             [live["live-contributions"]],
-            [figures.downloads(), figures.users()],
-            [figures.tomatoes(), live["live-views"], figures.blogs()],
+            figures.dials(),
             [figures.experience()],
             [figures.passwords(), figures.lineage()],
             [figures.config_review(), figures.faithfulness(), figures.security()],
-            [figures.daily(), figures.sql()]]
+            [figures.daily(), figures.heron()]]
 
 def footer(live):
     heading = full(f'<div class="c" style="border-top:4px double;padding-top:22px"><p class="kick">Open for full-time opportunities starting {C.AVAILABLE_FROM}</p>'

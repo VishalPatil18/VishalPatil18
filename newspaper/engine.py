@@ -11,7 +11,7 @@ UA = "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/120 Safari/537.36"
 SVGNS = 'xmlns="http://www.w3.org/2000/svg"'
 WIDTH, MARGIN = 900, 32  # page width and outer margin
 
-INK, PAPER = "#171614", "#f3f2ef"
+INK, PAPER = "#171614", "#f4f7fb"
 FONTS = {"h": "EB Garamond:wght@500", "b": "EB Garamond", "i": "EB Garamond:ital@1",
          "s": "EB Garamond:wght@700", "m": "UnifrakturMaguntia"}
 CSS = f"""

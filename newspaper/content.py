@@ -52,18 +52,18 @@ PROJECTS = [  # (name, image key for <key>-logo and <key>-card, url, tags)
 ]
 
 # ---------------------------------------------------------------- by the numbers: (value, label, note, url)
-# Downloads are also drawn: one square per 100.
 DOWNLOADS = (8000, "Downloads", "ProBot and Throughspec, on npm and PyPI", "https://github.com/VishalPatil18/throughspec")
 PROBOT_USERS = (2000, "ProBot users", "people who have used ProBot", "https://github.com/VishalPatil18/probot")
 TOMATO = (900, "Tomato downloads", "of the Mac native agent browser", "https://tomato.v-ai.org/")
-BLOGS = (10, "Blogs and articles", "sharing knowledge with the community", "https://vishalpatil.vercel.app/social")
 EXPERIENCE = (3, "Years of experience", "with Fortune 500s", "https://vishalpatil.vercel.app/experience")
-CAREER = [  # oldest first
-    ("PwC", "Technology Consultant Intern"), ("BNY", "Software Engineer I"), ("UMD", "AI Software Engineer")]
-NEXT = ("My next adventure?", "Open to work")  # the pulsing stop after the last job
+CAREER = [  # oldest first: (name, short name, role, dates)
+    ("PricewaterhouseCoopers", "(PwC)", "Technology Consultant Intern", "May 2022 – Aug 2022"),
+    ("Bank of New York", "(BNY)", "Software Engineer I", "Jul 2023 – Dec 2024"),
+    ("University of Maryland", "(UMD)", "AI Software Engineer", "Oct 2025 – Dec 2026")]
+NEXT = ("Next Adventure?", "", "Open to work", "January 2027")  # the pulsing stop after the last job
 
 # Work experience, from the resume. Each dict is drawn as one graphic.
-PASSWORDS = {"at": "BNY", "before": 420, "after": 10, "before_text": "7 hours by hand", "after_text": "10 minutes, automated",
+PASSWORDS = {"at": "BNY", "before": 420, "after": 10, "before_text": ("7 hours", "by hand"), "after_text": ("10 min", "automated"),
              "saved": 98, "servers": 80, "services": 800}
 LINEAGE = {"at": "PwC", "value": "1.9M", "label": "records mapped", "note": "as data lineage in a Neo4j graph"}
 CONFIG_REVIEW = {"at": "UMD", "before": 600, "after": 40, "before_text": "10 min", "after_text": "40 sec", "saved": 93}
@@ -71,7 +71,8 @@ FAITHFULNESS = {"at": "UMD", "before": 0.83, "after": 0.91}
 SECURITY = {"at": "BNY", "fixed": 60, "grade": "A+"}
 DAILY = {"at": "BNY", "value": "2M", "note": "records a day, roughly, through Java and Spring Boot microservices",
          "stages": ["Kafka", "Spring Boot", "Oracle"]}
-SQL = {"at": "BNY", "faster": 65, "note": "SQL tuning and Redis caching, reads and writes under 6 sec"}
+HERON = {"accuracy": "99.45%", "auc": "0.9998", "note": "validation accuracy, 35.7M-parameter dual-tower model",
+         "url": "https://heron.v-ai.org/"}
 
 # ---------------------------------------------------------------- icons
 # "si:<slug>" from simpleicons.org, "mdi:<name>" from pictogrammers.com/library/mdi

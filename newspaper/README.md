@@ -18,4 +18,4 @@ python3 newspaper/build.py          # needs network and Google Chrome
 ```
 
 `.github/workflows/live-stats.yml` runs `build.py --live` every 6 hours to redraw
-profile views (including the footer) and contributions, and commits the result. Pull before you edit.
+the footer profile views and the contributions graph, and commits the result. Pull before you edit.
