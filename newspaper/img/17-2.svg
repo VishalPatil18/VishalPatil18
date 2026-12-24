@@ -14,7 +14,7 @@ h3{font:26px/1.15 'h';text-transform:uppercase}
 .btn b{font:19px 's';font-weight:400;display:flex;gap:8px;align-items:center;white-space:nowrap}
 .solid{background:#171614;color:#f4f7fb}
 @keyframes tick{to{transform:translateX(-50%)}}
-.tick{display:flex;width:max-content;animation:tick 24s linear infinite}
+.tick{display:flex;width:max-content;animation:tick 40s linear infinite}
 @keyframes ink{0%{opacity:.12}6%,94%{opacity:1}100%{opacity:.12}}
 .mark{animation:ink 10s both infinite}
 @keyframes draw{0%{stroke-dashoffset:600}20%,100%{stroke-dashoffset:0}}

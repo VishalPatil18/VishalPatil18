@@ -111,14 +111,11 @@ def numbers(live):
             [live["live-contributions"]]]
 
 def footer(live):
-    heading = full(f'<div class="c" style="border-top:4px double;padding-top:22px">'
-                   '<h2 style="font:46px/1.3 \'h\';text-transform:uppercase">Get in touch</h2><p style="font:italic 20px \'i\'">College Park, MD. Open to relocate.</p></div>',
-                   alt="Get in touch")
     each = (WIDTH - 2 * MARGIN - 8 * 4) / len(C.SOCIALS)  # five equal buttons between the page margins
     last = len(C.SOCIALS) - 1
     socials = [cell(pad(f'<div class="solid" style="display:flex;justify-content:center;align-items:center;gap:8px;padding:14px 0;font:13px \'s\';letter-spacing:.14em;text-transform:uppercase;white-space:nowrap">{icon(ref, 16 if ref.startswith("mdi:") else None)}{n}</div>', i, len(C.SOCIALS), gap=4, v="7px"),
                     url, n, w=each + 4 + (MARGIN if i in (0, last) else 4)) for i, (n, ref, url) in enumerate(C.SOCIALS)]
-    return [heading, socials, [live["live-footer"]]]
+    return [section("My Socials"), socials, [live["live-footer"]]]
 
 # ---------------------------------------------------------------- render
 def write(name, c, height):

@@ -17,18 +17,19 @@ MAIL = "mailto:hire.vishalpatil@gmail.com"
 # ---------------------------------------------------------------- masthead and portrait
 PAPER_NAME = "The Vishal Times"
 TICKER = [  # scrolls right to left in the black strip
-    "Featured on CNBC News for building VAi", "3x AWS Certified",
-    "College Park, MD, open to relocate"]
+    "Featured in CNBC", "3x AWS Certified",
+    "8,000+ downloads for ThroughSpec", "2,000+ Users on ProBot",
+    "900+ downloads on Tomato"]
 PORTRAIT_NOTES = (["sharp eye", "for evals"], ["agents on", "the brain"], ["runs on", "coffee"])
 
 # ---------------------------------------------------------------- in the news
 CNBC = {
     "url": "https://www.cnbc.com/2026/04/30/these-2-job-seekers-built-ai-chatbots-to-talk-to-recruiters-for-them.html",
-    "kicker": "Press · CNBC", "title": "Featured in CNBC for building VAi", "image": "cnbc",
+    "kicker": "Press · CNBC", "title": "Featured in CNBC", "image": "cnbc",
     "footer": "April 30, 2026 · Read the article", "alt": "Featured on CNBC News for building VAi"}
 CERTIFICATION = {
     "url": "https://www.credly.com/users/vishal-patil.43e111ef/badges/credly",
-    "kicker": "Certification · AWS", "title": "Now three times AWS certified",
+    "kicker": "Certification · AWS", "title": "3x AWS Certified",
     "badges": ["aws-saa", "aws-aip", "aws-ccp"],
     "footer": "July 2026 · Badges on Credly",
     "alt": "3x AWS Certified: Solutions Architect Associate, AI Practitioner, Cloud Practitioner"}
