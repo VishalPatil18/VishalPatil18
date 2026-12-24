@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.dont_write_bytecode = True
 import content as C
 import figures
-from engine import LINK, WIDTH, cell, get, icon, measure, pad, pic, svg, tag
+from engine import LINK, MARGIN, WIDTH, cell, get, icon, measure, pad, pic, svg, tag
 from portrait import portrait
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -37,11 +37,11 @@ def live_cells():
     views = re.findall(r">([\d,]+)<", get(VIEWS_URL).decode())[-1]
     views = f"{int(views.replace(',', '')):,}"
     cells = [
-        figures.contributions(GITHUB),
+        figures.contributions(),
         cell(pad(f'<div style="display:flex;align-items:center;border-top:1px solid;border-bottom:4px double;padding:6px 0">'
                  f'<span class="kick" style="flex:1">{views} profile views</span><span style="font:30px \'m\';-webkit-text-stroke:.4px">{C.PAPER_NAME}</span>'
-                 f'<span class="kick" style="flex:1;text-align:right">{C.PORTFOLIO.split("//")[1].strip("/")}{LINK}</span></div>', v="22px"),
-             C.PORTFOLIO, f"{views} profile views. {C.PAPER_NAME}. Vishal's portfolio", name="live-footer"),
+                 f'<span class="kick" style="flex:1;text-align:right">Open to work</span></div>', v="22px"),
+             alt=f"{views} profile views. {C.PAPER_NAME}. Open to work", name="live-footer"),
     ]
     return {c["name"]: c for c in cells}
 
@@ -51,7 +51,7 @@ def header():
     masthead = full(f"""
 <h1 class="c" style="font:96px/1.25 'm';-webkit-text-stroke:1.4px">{C.PAPER_NAME}</h1>
 <div class="solid" style="overflow:hidden;padding:6px 0"><div class="tick">{run}{run}</div></div>""",
-                    C.PORTFOLIO, C.PAPER_NAME, v="18px")
+                    alt=C.PAPER_NAME, v="18px")
 
     roles = "".join(f'<div class="solid" style="display:flex;align-items:center;gap:9px;padding:9px 12px;font:17px \'s\';letter-spacing:.08em;text-transform:uppercase;white-space:nowrap">{icon("mdi:" + i, 20)}{t}</div>'
                     for i, t in C.ROLES)
@@ -114,9 +114,11 @@ def footer(live):
     heading = full(f'<div class="c" style="border-top:4px double;padding-top:22px">'
                    '<h2 style="font:46px/1.3 \'h\';text-transform:uppercase">Get in touch</h2><p style="font:italic 20px \'i\'">College Park, MD. Open to relocate.</p></div>',
                    alt="Get in touch")
-    socials = [cell(pad(f'<div class="solid" style="display:flex;justify-content:center;align-items:center;gap:10px;padding:14px;font:15px \'s\';letter-spacing:.22em;text-transform:uppercase">{icon(ref, 17 if ref.startswith("mdi:") else None)}{n}</div>', i % 3, 3, gap=7, v="7px"),
-                    url, n, w=WIDTH / 3) for i, (n, ref, url) in enumerate(C.SOCIALS)]
-    return [heading] + [socials[i:i + 3] for i in range(0, len(socials), 3)] + [[live["live-footer"]]]
+    each = (WIDTH - 2 * MARGIN - 8 * 4) / len(C.SOCIALS)  # five equal buttons between the page margins
+    last = len(C.SOCIALS) - 1
+    socials = [cell(pad(f'<div class="solid" style="display:flex;justify-content:center;align-items:center;gap:8px;padding:14px 0;font:13px \'s\';letter-spacing:.14em;text-transform:uppercase;white-space:nowrap">{icon(ref, 16 if ref.startswith("mdi:") else None)}{n}</div>', i, len(C.SOCIALS), gap=4, v="7px"),
+                    url, n, w=each + 4 + (MARGIN if i in (0, last) else 4)) for i, (n, ref, url) in enumerate(C.SOCIALS)]
+    return [heading, socials, [live["live-footer"]]]
 
 # ---------------------------------------------------------------- render
 def write(name, c, height):

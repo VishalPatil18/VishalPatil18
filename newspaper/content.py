@@ -45,8 +45,8 @@ AWARDS = [  # three: (kicker, title, description)
 PROJECTS = [  # (name, image key for <key>-logo and <key>-card, url, chip)
     ("Tomato", "tomato", "https://tomato.v-ai.org/", "Agentic AI Browser"),
     ("vmarker", "vmarker", "https://vmarker.tech/", "RAG on videos"),
-    ("Heron", "heron", "https://github.com/VishalPatil18/heron", "Phishing Email Detector"),
-    ("ProBot", "probot", "https://github.com/VishalPatil18/probot", "BYOK Chatbot Builder"),
+    ("Heron", "heron", "https://heron.v-ai.org/", "Phishing Email Detector"),
+    ("ProBot", "probot", "https://pro-bot.dev/", "BYOK Chatbot Builder"),
 ]
 
 # ---------------------------------------------------------------- by the numbers: (value, label, note, url)
@@ -69,18 +69,16 @@ FAITHFULNESS = {"at": "UMD", "before": 0.83, "after": 0.91}
 SECURITY = {"at": "BNY", "fixed": 60, "grade": "A+"}
 DAILY = {"at": "BNY", "value": "2M", "note": "records a day, roughly, through Java and Spring Boot microservices",
          "stages": ["Kafka", "Spring Boot", "Oracle"]}
-HERON = {"accuracy": "99.45%", "auc": "0.9998", "note": "validation accuracy, 35.7M-parameter dual-tower model",
-         "url": "https://heron.v-ai.org/"}
+HERON = {"accuracy": "99.45%", "auc": "0.9998", "note": "validation accuracy, 35.7M-parameter dual-tower model"}
 
 # ---------------------------------------------------------------- icons
 # "si:<slug>" from simpleicons.org, "mdi:<name>" from pictogrammers.com/library/mdi
 
-# ---------------------------------------------------------------- get in touch (three per row)
+# ---------------------------------------------------------------- get in touch (one row)
 SOCIALS = [  # (label, icon, url)
-    ("Mail", "si:gmail", MAIL),
+    ("Portfolio", "mdi:web", PORTFOLIO),
     ("LinkedIn", "mdi:linkedin", "https://linkedin.com/in/vishalrameshpatil"),
-    ("Hugging Face", "si:huggingface", "https://huggingface.co/vishalpatil-18"),
-    ("Medium", "si:medium", "https://medium.com/@vishalpatil18"),
-    ("Hashnode", "si:hashnode", "https://vishalpatil.hashnode.dev/"),
+    ("Mail", "si:gmail", MAIL),
+    ("Blogs", "mdi:post", "https://vishalpatil.tech/writings"),
     ("Monkeytype", "mdi:keyboard", "https://monkeytype.com/profile/VishalPatil"),
 ]

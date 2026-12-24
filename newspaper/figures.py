@@ -11,9 +11,9 @@ RED, YELLOW, BLUE, GREEN = "#c0392b", "#d9a514", "#23527c", "#2da44e"
 def _svg(w, h, body):
     return f'<svg {SVGNS} viewBox="0 0 {w} {h}" width="{w}" height="{h}" style="display:block;max-width:100%">{body}</svg>'
 
-def _box(body, i, n, w, href, alt, name=None):
+def _box(body, i, n, w, alt, name=None):
     inner = f'<div style="border:1px solid {INK};flex:1;display:flex;flex-direction:column;padding:14px 16px">{body}</div>'
-    return cell(pad(inner, i, n, gap=6, v="6px"), href, alt, w=w, name=name)
+    return cell(pad(inner, i, n, gap=6, v="6px"), alt=alt, w=w, name=name)
 
 def _figure(value, label, note, size):
     return (f'<p class="kick">{label}</p><p style="font:{size}px/1.05 \'h\';padding:2px 0">{value}</p>'
@@ -59,7 +59,7 @@ def _smooth(points):
         path += f"C{a[0] + third:.1f} {a[1] + m * third:.1f} {b[0] - third:.1f} {b[1] - n * third:.1f} {b[0]:.1f} {b[1]:.1f}"
     return path
 
-def contributions(href):
+def contributions():
     total, weeks = total_contributions(), weekly_contributions()
     w, base, tall = 800, 142, 112
     # not to scale: a root and a 3-week average stop one huge week flattening all the others
@@ -80,16 +80,16 @@ def contributions(href):
     chart = _svg(w, 168, f'<g fill="{INK}">{grid}<g font-family="b" font-size="13">{months}</g></g>{curve}'
                          f'<path d="M0 {base + .5}H{w}" stroke="{INK}"/>')
     body = f'<p class="kick">Contributions on GitHub</p><p style="font:72px/1.05 \'h\'">{total}</p>{chart}'
-    return _box(body, 0, 1, WIDTH, href, f"{total} GitHub contributions since {C.GITHUB_SINCE}", name="live-contributions")
+    return _box(body, 0, 1, WIDTH, f"{total} GitHub contributions since {C.GITHUB_SINCE}", name="live-contributions")
 
 # ---------------------------------------------------------------- three peaks, heights to one scale
 def _peak(i, stat, colour, biggest, w):
     """A hill that rises from flat, with its number counting up as it rides the summit."""
     value, label, note, url = stat
-    frames, high, base, mid = 45, 58, 236, w / 2
-    top = base - 170 * value / biggest
+    frames, high, base, mid = 45, 48, 151, w / 2
+    top = base - 92 * value / biggest
     hill = f"M8 {base}C{mid - 62} {base} {mid - 52} {top:.1f} {mid} {top:.1f}S{mid + 62} {base} {w - 8} {base}"
-    strip = "".join(f'<text x="{w / 2}" y="{(k - frames) * high + 46}" text-anchor="middle">{round(value * (1 - (1 - k / frames) ** 2)):,}+</text>'
+    strip = "".join(f'<text x="{w / 2}" y="{(k - frames) * high + 38}" text-anchor="middle">{round(value * (1 - (1 - k / frames) ** 2)):,}+</text>'
                     for k in range(frames + 1))
     ease = "cubic-bezier(.25,.46,.45,.94)"
     art = (f'<style>@keyframes count{{0%{{transform:translateY({frames * high}px);animation-timing-function:steps({frames})}}30%,100%{{transform:translateY(0)}}}}'
@@ -99,11 +99,11 @@ def _peak(i, stat, colour, biggest, w):
            f'<path d="{hill}" fill="none" stroke="{colour}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g>'
            f'<path d="M0 {base}H{w}" stroke="{INK}"/>'
            f'<g style="animation:ride 10s infinite"><svg x="0" y="{top - high - 8:.1f}" width="{w}" height="{high}">'
-           f'<g style="animation:count 10s infinite" font-family="h" font-size="50" fill="{INK}">{strip}</g></svg>'
+           f'<g style="animation:count 10s infinite" font-family="h" font-size="42" fill="{INK}">{strip}</g></svg>'
            f'<circle cx="{mid}" cy="{top:.1f}" r="5" fill="{PAPER}" stroke="{colour}" stroke-width="2.5"/></g>')
-    body = (f'{_svg(w, 238, art)}<p class="kick c" style="padding-top:8px">{label}</p>'
+    body = (f'{_svg(w, 153, art)}<p class="kick c" style="padding-top:8px">{label}</p>'
             f'<p class="c" style="font:italic 16px/1.3 \'i\';min-height:21px;padding:0 8px">{note}</p>')
-    return cell(body, url, f"{value:,}+ {label}: {note}", w=w)
+    return cell(body, alt=f"{value:,}+ {label}: {note}", w=w)
 
 def peaks():
     stats = (C.DOWNLOADS, C.PROBOT_USERS, C.TOMATO)
@@ -118,7 +118,7 @@ def peaks():
         sides = ("border-left:1px solid;" if i == 0 else "") + ("border-right:1px solid;" if i == 2 else "")
         out.append(cell(f'<div style="padding:6px {right}px 6px {left}px;flex:1;display:flex;flex-direction:column">'
                         f'<div style="flex:1;border-top:1px solid;border-bottom:1px solid;{sides}padding:12px 0 8px">{c["html"]}</div></div>',
-                        c["href"], c["alt"], w=inner + left + right))
+                        alt=c["alt"], w=inner + left + right))
     return out
 
 # ---------------------------------------------------------------- experience timeline
@@ -139,7 +139,7 @@ def experience():
              f'<p style="font:italic 18px/1.3 \'i\';padding-top:4px">{note}</p></div>')
     body = (f'<p class="kick">{label}</p><div style="display:flex;align-items:center;justify-content:space-between;padding-top:6px;margin:0 -4px">{total}'
             f'{_svg(sum(widths), 144, f"<g fill={chr(34)}{INK}{chr(34)}>{line}{stops}</g>")}</div>')
-    return _box(body, 0, 1, WIDTH, url, f"{years}+ years of experience: " + ", ".join(f"{n} {r}, {d}" for n, _, r, d in career))
+    return _box(body, 0, 1, WIDTH, f"{years}+ years of experience: " + ", ".join(f"{n} {r}, {d}" for n, _, r, d in career))
 
 # ---------------------------------------------------------------- from the day job
 def passwords():
@@ -156,7 +156,7 @@ def passwords():
     body = (f'<p class="kick">Password rotation · {d["at"]}</p><p style="font:66px/1.1 \'h\'">{d["saved"]}% faster</p>'
             f'<div style="padding:10px 0">{_svg(504, 152, chart)}</div>'
             f'<p style="font:italic 16px/1.3 \'i\';margin-top:auto">across {d["servers"]} servers and {d["services"]} microservices</p>')
-    return _box(body, 0, 2, 540, C.EXPERIENCE[3], f'Password rotation cut from {d["before_text"][0]} to {d["after_text"][0]}')
+    return _box(body, 0, 2, 540, f'Password rotation cut from {d["before_text"][0]} to {d["after_text"][0]}')
 
 def lineage():
     d = C.LINEAGE
@@ -168,7 +168,7 @@ def lineage():
                    for i, (x, y) in enumerate(nodes)])
     body = (_figure(d["value"], f'{d["label"]} · {d["at"]}', d["note"], 66) +
             f'<div style="margin-top:auto;padding-top:8px">{_svg(268, 142, wires + dots)}</div>')
-    return _box(body, 1, 2, WIDTH - 540, C.EXPERIENCE[3], f'{d["value"]} {d["label"]} {d["note"]}')
+    return _box(body, 1, 2, WIDTH - 540, f'{d["value"]} {d["label"]} {d["note"]}')
 
 STAGES = (0, 5, 13, 24, 40)  # % of the 10s loop at which each colour starts and the last one ends
 COLOURS = (RED, YELLOW, BLUE, GREEN)
@@ -189,7 +189,7 @@ def config_review():
             f'<text x="80" y="92" text-anchor="middle" font-family="h" font-size="38" fill="{INK}">{d["saved"]}%</text>')
     body = (f'<p class="kick c">Config review · {d["at"]}</p><div style="display:flex;justify-content:center;padding:8px 0">{_svg(160, 160, ring)}</div>'
             f'<p class="c" style="font:italic 16px/1.3 \'i\';margin-top:auto">time saved:<br/>{d["before_text"]} down to {d["after_text"]}</p>')
-    return _box(body, 0, 3, 286, C.EXPERIENCE[3], f'Config review time cut from {d["before_text"]} to {d["after_text"]}')
+    return _box(body, 0, 3, 286, f'Config review time cut from {d["before_text"]} to {d["after_text"]}')
 
 def faithfulness():
     d = C.FAITHFULNESS
@@ -210,7 +210,7 @@ def faithfulness():
     body = (f'<p class="kick c">RAG faithfulness · {d["at"]}</p><div style="display:flex;justify-content:center;padding:14px 0 6px">{_svg(220, 132, gauge)}</div>'
             f'<p class="c" style="font:40px/1.1 \'h\'">{d["before"]} → {d["after"]}</p>'
             f'<p class="c" style="font:italic 16px/1.3 \'i\';margin-top:auto">scored with RAGAS</p>')
-    return _box(body, 1, 3, WIDTH - 2 * 286, C.EXPERIENCE[3], f'RAG faithfulness raised from {d["before"]} to {d["after"]}')
+    return _box(body, 1, 3, WIDTH - 2 * 286, f'RAG faithfulness raised from {d["before"]} to {d["after"]}')
 
 def security():
     d = C.SECURITY
@@ -221,7 +221,7 @@ def security():
              f'<text x="80" y="130" font-family="b" font-size="13" letter-spacing="3">GRADE</text></g></g></g>')
     body = (f'<p class="kick c">Security · {d["at"]}</p><div style="display:flex;justify-content:center;padding:8px 0">{_svg(160, 160, stamp)}</div>'
             f'<p class="c" style="font:italic 16px/1.3 \'i\';margin-top:auto">{d["fixed"]}+ critical<br/>vulnerabilities fixed</p>')
-    return _box(body, 2, 3, 286, C.EXPERIENCE[3], f'{d["fixed"]}+ critical vulnerabilities fixed, {d["grade"]} Veracode grade')
+    return _box(body, 2, 3, 286, f'{d["fixed"]}+ critical vulnerabilities fixed, {d["grade"]} Veracode grade')
 
 def daily():
     d = C.DAILY
@@ -231,7 +231,7 @@ def daily():
                  f'<text x="{i * 194 + 59}" y="31" text-anchor="middle" font-family="b" font-size="15" fill="{PAPER}">{stage}</text>')
     body = (f'<p class="kick">Event pipeline · {d["at"]}</p><p style="font:66px/1.1 \'h\'">{d["value"]}</p>'
             f'<p style="font:italic 16px/1.3 \'i\'">{d["note"]}</p><div style="margin-top:auto;padding-top:14px">{_svg(505, 52, pipe)}</div>')
-    return _box(body, 0, 2, 540, C.EXPERIENCE[3], f'{d["value"]} {d["note"]}')
+    return _box(body, 0, 2, 540, f'{d["value"]} {d["note"]}')
 
 def heron():
     d = C.HERON
@@ -243,4 +243,4 @@ def heron():
              f'<text x="262" y="90" text-anchor="end" font-family="b" font-size="14" fill="{INK}">ROC-AUC {d["auc"]}</text>')
     body = (f'<p class="kick">Phishing detector · Heron</p><p style="font:54px/1.1 \'h\'">{d["accuracy"]}</p>'
             f'<p style="font:italic 16px/1.3 \'i\'">{d["note"]}</p><div style="margin-top:auto;padding-top:10px">{_svg(269, 102, chart)}</div>')
-    return _box(body, 1, 2, WIDTH - 540, d["url"], f'Heron: {d["accuracy"]} {d["note"]}')
+    return _box(body, 1, 2, WIDTH - 540, f'Heron: {d["accuracy"]} {d["note"]}')
