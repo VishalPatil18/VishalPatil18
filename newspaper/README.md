@@ -6,6 +6,7 @@ The profile README is generated. Do not edit `../README.md` or `img/` by hand.
 | --- | --- |
 | Text, links, numbers, projects, socials | `content.py` |
 | Layout of a section | `build.py` |
+| Charts in "Impact of work done by Vishal" | `figures.py` |
 | Portrait and its labels' positions | `portrait.py` |
 | Colours, fonts, shared styles | `engine.py` |
 | Project logos and cards, badges | `assets/` (`.webp`) |

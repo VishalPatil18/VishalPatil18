@@ -13,9 +13,23 @@ h3{font:26px/1.15 'h';text-transform:uppercase}
 .btn small{font:11px 'b';letter-spacing:.2em;text-transform:uppercase}
 .btn b{font:19px 's';font-weight:400;display:flex;gap:8px;align-items:center;white-space:nowrap}
 .solid{background:#171614;color:#f3f2ef}
-.num{background:#171614;color:#f3f2ef;flex:1;padding:14px 6px 16px;text-align:center}
-.num .n{font:52px/1.15 'h'}
 @keyframes tick{to{transform:translateX(-50%)}}
 .tick{display:flex;width:max-content;animation:tick 24s linear infinite}
+@keyframes ink{0%{opacity:.12}6%,94%{opacity:1}100%{opacity:.12}}
+.mark{animation:ink 10s both infinite}
+@keyframes draw{0%{stroke-dashoffset:600}20%,100%{stroke-dashoffset:0}}
+.draw{animation:draw 8s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+@keyframes rise{0%{transform:scaleY(0)}4%{transform:scaleY(0)}28%,94%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.rise{animation:rise 12s cubic-bezier(.3,.7,.2,1) both infinite}
+@keyframes late{0%,24%{opacity:0}32%,92%{opacity:1}100%{opacity:0}}
+.late{animation:late 12s both infinite}
+@keyframes across{0%{transform:scaleX(.02)}12%,94%{transform:scaleX(1)}100%{transform:scaleX(.02)}}
+.draw-x{transform-box:fill-box;transform-origin:left;animation:across 10s cubic-bezier(.2,.7,.2,1) both infinite}
+@keyframes sweep{from{stroke-dasharray:0 200}}
+.sweep{animation:sweep 5s ease-out both infinite alternate}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.flow{animation:flow 1.4s linear infinite}
 @media (prefers-reduced-motion:reduce){.cell *{animation:none!important}}
 </style><div class="cell" style="width:300.0px;height:61px"><div style="padding:7px 32px 7px 7px;flex:1;display:flex;flex-direction:column"><div class="solid" style="display:flex;justify-content:center;align-items:center;gap:10px;padding:14px;font:15px 's';letter-spacing:.22em;text-transform:uppercase"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M19,10H17V8H19M19,13H17V11H19M16,10H14V8H16M16,13H14V11H16M16,17H8V15H16M7,10H5V8H7M7,13H5V11H7M8,11H10V13H8M8,8H10V10H8M11,11H13V13H11M11,8H13V10H11M20,5H4C2.89,5 2,5.89 2,7V17A2,2 0 0,0 4,19H20A2,2 0 0,0 22,17V7C22,5.89 21.1,5 20,5Z"/></svg>Monkeytype</div></div></div></div></foreignObject></svg>

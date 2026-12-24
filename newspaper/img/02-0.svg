@@ -13,9 +13,23 @@ h3{font:26px/1.15 'h';text-transform:uppercase}
 .btn small{font:11px 'b';letter-spacing:.2em;text-transform:uppercase}
 .btn b{font:19px 's';font-weight:400;display:flex;gap:8px;align-items:center;white-space:nowrap}
 .solid{background:#171614;color:#f3f2ef}
-.num{background:#171614;color:#f3f2ef;flex:1;padding:14px 6px 16px;text-align:center}
-.num .n{font:52px/1.15 'h'}
 @keyframes tick{to{transform:translateX(-50%)}}
 .tick{display:flex;width:max-content;animation:tick 24s linear infinite}
+@keyframes ink{0%{opacity:.12}6%,94%{opacity:1}100%{opacity:.12}}
+.mark{animation:ink 10s both infinite}
+@keyframes draw{0%{stroke-dashoffset:600}20%,100%{stroke-dashoffset:0}}
+.draw{animation:draw 8s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+@keyframes rise{0%{transform:scaleY(0)}4%{transform:scaleY(0)}28%,94%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.rise{animation:rise 12s cubic-bezier(.3,.7,.2,1) both infinite}
+@keyframes late{0%,24%{opacity:0}32%,92%{opacity:1}100%{opacity:0}}
+.late{animation:late 12s both infinite}
+@keyframes across{0%{transform:scaleX(.02)}12%,94%{transform:scaleX(1)}100%{transform:scaleX(.02)}}
+.draw-x{transform-box:fill-box;transform-origin:left;animation:across 10s cubic-bezier(.2,.7,.2,1) both infinite}
+@keyframes sweep{from{stroke-dasharray:0 200}}
+.sweep{animation:sweep 5s ease-out both infinite alternate}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.flow{animation:flow 1.4s linear infinite}
 @media (prefers-reduced-motion:reduce){.cell *{animation:none!important}}
 </style><div class="cell" style="width:225.0px;height:84px"><div style="padding:10px 5px 10px 32px;flex:1;display:flex;flex-direction:column"><div class="btn"><small>Résumé</small><b>Check my CV</b></div></div></div></div></foreignObject></svg>

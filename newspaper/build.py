@@ -9,7 +9,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.dont_write_bytecode = True
 import content as C
-from engine import LINK, PAPER, WIDTH, cell, get, icon, measure, pad, pic, svg, tag
+import figures
+from engine import LINK, WIDTH, cell, get, icon, measure, pad, pic, svg, tag
 from portrait import portrait
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -30,24 +31,14 @@ def button(i, kicker, label, href, alt, name=None):
     body = f'<div class="btn"><small>{kicker}</small><b>{label}</b></div>'
     return cell(pad(body, i, 4, gap=5, v="10px"), href, alt, w=WIDTH / 4, name=name)
 
-def stat(i, n, value, label, note, href, alt, name=None):
-    edge = f"border-left:1px solid {PAPER};" if i else ""
-    bridge = f"margin:0 {0 if i == n - 1 else -14}px 0 {0 if i == 0 else -14}px;"  # close the gutters into one black band
-    body = (f'<div class="num" style="{edge}{bridge}"><div class="n">{value}</div><p class="kick">{label}</p>'
-            f'<p style="font:italic 15px/1.3 \'i\';padding-top:3px">{note}</p></div>')
-    return cell(pad(body, i, n, v="0px"), href, alt, w=WIDTH / n, name=name)
-
 # ---------------------------------------------------------------- live numbers
 def live_cells():
     """The cells that CI redraws, keyed by file name."""
     views = re.findall(r">([\d,]+)<", get(VIEWS_URL).decode())[-1]
     views = f"{int(views.replace(',', '')):,}"
-    page = get(f"https://github.com/users/{C.GITHUB_USER}/contributions").decode()
-    contrib = re.search(r"([\d,]+)\s+contributions?\s+in the last year", page).group(1)
     cells = [
-        stat(0, 4, views, "Profile views", "Readers of this page", GITHUB, f"{views} profile views", "live-views"),
-        stat(1, 4, contrib, "Contributions", "On GitHub in the last year", GITHUB,
-             f"{contrib} GitHub contributions in the last year", "live-contributions"),
+        figures.contributions(GITHUB),
+        figures.views(views, GITHUB),
         cell(pad(f'<div style="display:flex;align-items:center;border-top:1px solid;border-bottom:4px double;padding:6px 0">'
                  f'<span class="kick" style="flex:1">{views} profile views</span><span style="font:30px \'m\'">{C.PAPER_NAME}</span>'
                  f'<span class="kick" style="flex:1;text-align:right">{C.PORTFOLIO.split("//")[1].strip("/")}{LINK}</span></div>', v="22px"),
@@ -113,10 +104,14 @@ def projects():
     return [section("Work of Vishal")] + [cards[i:i + 2] for i in range(0, len(cards), 2)]
 
 def numbers(live):
-    top = [live["live-views"], live["live-contributions"]]
-    top += [stat(i, 4, v, label, note, url, f"{v} {label}: {note}") for i, (v, label, note, url) in enumerate(C.STATS_TOP, 2)]
-    bottom = [stat(i, 3, v, label, note, url, f"{v} {label}: {note}") for i, (v, label, note, url) in enumerate(C.STATS_BOTTOM)]
-    return [section("By the numbers"), top, bottom]
+    return [section("Impact of work done by Vishal"),
+            [live["live-contributions"]],
+            [figures.downloads(), figures.users()],
+            [figures.tomatoes(), live["live-views"], figures.blogs()],
+            [figures.experience()],
+            [figures.passwords(), figures.lineage()],
+            [figures.config_review(), figures.faithfulness(), figures.security()],
+            [figures.daily(), figures.sql()]]
 
 def footer(live):
     heading = full(f'<div class="c" style="border-top:4px double;padding-top:22px"><p class="kick">Open for full-time opportunities starting {C.AVAILABLE_FROM}</p>'
@@ -132,7 +127,7 @@ def write(name, c, height):
 
 def build():
     live = live_cells()
-    rows = header() + news() + projects() + numbers(live) + footer(live)
+    rows = header() + numbers(live) + news() + projects() + footer(live)
     heights = iter(measure([c for row in rows for c in row]))
     jobs = []
     for n, row in enumerate(rows):
